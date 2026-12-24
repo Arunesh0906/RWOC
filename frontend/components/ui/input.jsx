@@ -13,23 +13,23 @@ const Input = React.forwardRef(({ className, type, icon: Icon, error, ...props }
         type={type}
         className={cn(
           // Base styles
-          "flex h-11 w-full rounded-xl border bg-white/[0.02] px-4 py-2.5 text-sm text-white",
+          "flex h-11 w-full rounded-sm border bg-white/[0.02] px-4 py-2.5 text-sm text-white",
           "transition-all duration-300 ease-out",
           // Border styles
           "border-white/10",
           // Placeholder
           "placeholder:text-muted-foreground/60",
           // Focus styles
-          "focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.04]",
-          "focus:ring-2 focus:ring-cyan-500/20 focus:ring-offset-0",
+          "focus:outline-none focus:border-red-500/50 focus:bg-white/[0.04]",
+          "focus:ring-2 focus:ring-red-500/20 focus:ring-offset-0",
           // Hover styles
           "hover:border-white/20 hover:bg-white/[0.03]",
           // Disabled styles
           "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white/[0.02] disabled:hover:border-white/10",
           // File input styles
-          "file:border-0 file:bg-cyan-500/10 file:text-cyan-400 file:text-sm file:font-medium",
-          "file:mr-4 file:py-2 file:px-4 file:rounded-lg file:cursor-pointer",
-          "file:hover:bg-cyan-500/20 file:transition-colors",
+          "file:border-0 file:bg-red-500/10 file:text-red-400 file:text-sm file:font-medium",
+          "file:mr-4 file:py-2 file:px-4 file:rounded-sm file:cursor-pointer",
+          "file:hover:bg-red-500/20 file:transition-colors",
           // Error styles
           error && "border-red-500/50 focus:border-red-500/70 focus:ring-red-500/20",
           // Icon padding
@@ -39,10 +39,6 @@ const Input = React.forwardRef(({ className, type, icon: Icon, error, ...props }
         ref={ref}
         {...props}
       />
-      {/* Glow effect on focus */}
-      <div className="absolute inset-0 rounded-xl pointer-events-none opacity-0 peer-focus:opacity-100 transition-opacity duration-300">
-        <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 blur-xl" />
-      </div>
     </div>
   )
 })
@@ -64,11 +60,11 @@ const SearchInput = React.forwardRef(({ className, ...props }, ref) => {
       <input
         type="search"
         className={cn(
-          "flex h-10 w-full rounded-xl border bg-white/[0.02] pl-10 pr-4 py-2 text-sm text-white",
+          "flex h-10 w-full rounded-sm border bg-white/[0.02] pl-10 pr-4 py-2 text-sm text-white",
           "transition-all duration-300",
           "border-white/10 placeholder:text-muted-foreground/60",
-          "focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.04]",
-          "focus:ring-2 focus:ring-cyan-500/20",
+          "focus:outline-none focus:border-red-500/50 focus:bg-white/[0.04]",
+          "focus:ring-2 focus:ring-red-500/20",
           "hover:border-white/20",
           className
         )}
@@ -85,11 +81,11 @@ const Textarea = React.forwardRef(({ className, error, ...props }, ref) => {
   return (
     <textarea
       className={cn(
-        "flex min-h-[120px] w-full rounded-xl border bg-white/[0.02] px-4 py-3 text-sm text-white",
+        "flex min-h-[120px] w-full rounded-sm border bg-white/[0.02] px-4 py-3 text-sm text-white",
         "transition-all duration-300 resize-none",
         "border-white/10 placeholder:text-muted-foreground/60",
-        "focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.04]",
-        "focus:ring-2 focus:ring-cyan-500/20",
+        "focus:outline-none focus:border-red-500/50 focus:bg-white/[0.04]",
+        "focus:ring-2 focus:ring-red-500/20",
         "hover:border-white/20 hover:bg-white/[0.03]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         error && "border-red-500/50 focus:border-red-500/70 focus:ring-red-500/20",

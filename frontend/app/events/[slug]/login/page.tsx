@@ -87,7 +87,7 @@ const LoginContent = ({ slug }) => {
   if (eventLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-400" />
       </div>
     );
   }
@@ -110,7 +110,7 @@ const LoginContent = ({ slug }) => {
     <div className="relative min-h-screen flex items-center justify-center py-12 px-4">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-neutral-950 to-black" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-red-500/5 rounded-full blur-3xl" />
       </div>
 
       <motion.div
@@ -122,7 +122,7 @@ const LoginContent = ({ slug }) => {
         <div className="text-center mb-6">
           <Link
             href={`/events/${slug}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.05] transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.05] transition"
           >
             <span className="text-sm text-white/80">{event.title}</span>
           </Link>
@@ -133,7 +133,7 @@ const LoginContent = ({ slug }) => {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center gap-3"
+            className="mb-6 p-4 rounded-sm bg-green-500/10 border border-green-500/20 flex items-center gap-3"
           >
             <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0" />
             <div>
@@ -149,7 +149,7 @@ const LoginContent = ({ slug }) => {
 
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 mb-4 shadow-lg shadow-cyan-500/20">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-md bg-gradient-to-br from-red-500 to-rose-600 mb-4 shadow-lg shadow-red-500/20">
             <Users className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Team Login</h1>
@@ -211,7 +211,7 @@ const LoginContent = ({ slug }) => {
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
+                <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
                   {error}
                 </div>
               )}
@@ -249,7 +249,7 @@ const LoginContent = ({ slug }) => {
               Don't have a team?{' '}
               <Link
                 href={`/events/${slug}/register`}
-                className="text-cyan-400 hover:text-cyan-300 font-medium"
+                className="text-red-400 hover:text-red-300 font-medium"
               >
                 Register here
               </Link>
@@ -269,7 +269,7 @@ export default function LoginPage({ params }) {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+          <Loader2 className="w-8 h-8 animate-spin text-red-400" />
         </div>
       }
     >

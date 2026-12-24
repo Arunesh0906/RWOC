@@ -29,7 +29,7 @@ const Modal = ({ isOpen, onClose, title, children, footer }) => {
     if (!isOpen) return null;
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-            <div className="bg-zinc-950 border border-zinc-800 rounded-xl w-full max-w-lg mx-4 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-zinc-950 border border-zinc-800 rounded-sm w-full max-w-lg mx-4 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 <div className="flex justify-between items-center p-4 border-b border-zinc-800">
                     <h3 className="text-lg font-semibold text-zinc-100">{title}</h3>
                     <button onClick={onClose} className="text-zinc-400 hover:text-zinc-100 transition-colors">
@@ -146,9 +146,9 @@ const IssueManagement = () => {
 
     const getStatusColor = (status) => {
         switch (status) {
-            case 'open': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
+            case 'open': return 'bg-orange-500/10 text-orange-500 border-orange-500/20';
             case 'assigned': return 'bg-amber-500/10 text-amber-500 border-amber-500/20';
-            case 'in_progress': return 'bg-purple-500/10 text-purple-500 border-purple-500/20';
+            case 'in_progress': return 'bg-rose-500/10 text-rose-500 border-rose-500/20';
             case 'resolved': return 'bg-green-500/10 text-green-500 border-green-500/20';
             default: return 'bg-zinc-500/10 text-zinc-500 border-zinc-500/20';
         }
@@ -229,7 +229,7 @@ const IssueManagement = () => {
                                         {issue.assignedTeams.map((assignment) => {
                                             const team = teams.find(t => t._id === assignment.teamId) || { teamName: 'Unknown', teamId: '???' };
                                             return (
-                                                <div key={assignment.teamId} className="flex items-center justify-between p-3 rounded-lg bg-zinc-900 border border-zinc-800">
+                                                <div key={assignment.teamId} className="flex items-center justify-between p-3 rounded-sm bg-zinc-900 border border-zinc-800">
                                                     <div className="flex items-center gap-4">
                                                         <div className="h-8 w-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold font-mono text-zinc-400">
                                                             {team.teamId.slice(-4)}
@@ -241,7 +241,7 @@ const IssueManagement = () => {
                                                                     {assignment.status.toUpperCase()}
                                                                 </Badge>
                                                                 {assignment.prUrl && (
-                                                                    <a href={assignment.prUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-400 hover:underline flex items-center gap-1">
+                                                                    <a href={assignment.prUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-400 hover:underline flex items-center gap-1">
                                                                         <Github className="h-3 w-3" /> PR
                                                                     </a>
                                                                 )}
@@ -253,7 +253,7 @@ const IssueManagement = () => {
                                                         {assignment.status === 'submitted' && (
                                                             <Button
                                                                 size="sm"
-                                                                className="h-8 bg-blue-600 hover:bg-blue-700 text-white border-0"
+                                                                className="h-8 bg-orange-600 hover:bg-orange-700 text-white border-0"
                                                                 onClick={() => {
                                                                     setSelectedIssue(issue);
                                                                     setSelectedTeam(assignment);
@@ -341,12 +341,12 @@ const IssueManagement = () => {
                 }
             >
                 <div className="space-y-4">
-                    <div className="p-3 bg-zinc-900 rounded-lg border border-zinc-800 text-sm mb-4">
+                    <div className="p-3 bg-zinc-900 rounded-sm border border-zinc-800 text-sm mb-4">
                         <div className="flex justify-between mb-1">
                             <span className="text-zinc-400">Team:</span>
                             <span className="font-medium text-zinc-200">{teams.find(t => t._id === selectedTeam?.teamId)?.teamName}</span>
                         </div>
-                        <div className="flex justify-between items-center text-blue-400">
+                        <div className="flex justify-between items-center text-orange-400">
                             <span className="text-zinc-400">PR URL:</span>
                             <a href={selectedTeam?.prUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:underline truncate max-w-[200px]">
                                 {selectedTeam?.prUrl} <ExternalLink className="h-3 w-3" />

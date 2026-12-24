@@ -1,4 +1,4 @@
-import { ChevronRight, Users, Edit2, Trash2, Copy, KeyRound } from "lucide-react";
+import { ChevronRight, Users, Edit2, Trash2, Copy, KeyRound, GraduationCap, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IconBox, OutlineButton } from "../components/ui/aceternity";
@@ -284,12 +284,12 @@ const Teams = () => {
           {teams.map((team) => (
             <div
               key={team._id}
-              className="bg-card border rounded-xl p-4 sm:p-5 transition-all hover:shadow-lg cursor-pointer group"
+              className="bg-card border rounded-sm p-4 sm:p-5 transition-all hover:shadow-lg cursor-pointer group"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
                     <Users className="h-5 w-5 text-[rgb(var(--accent-rgb))]" />
                   </div>
                   <div>
@@ -304,21 +304,21 @@ const Teams = () => {
                 <div className="flex gap-1">
                   <button
                     onClick={() => handleResetPassword(team)}
-                    className="p-1.5 hover:bg-amber-500/10 rounded-lg text-muted-foreground hover:text-amber-500 transition-colors group"
+                    className="p-1.5 hover:bg-amber-500/10 rounded-sm text-muted-foreground hover:text-amber-500 transition-colors group"
                     title="Reset Password"
                   >
                     <KeyRound className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   </button>
                   <button
                     onClick={() => handleEdit(team)}
-                    className="p-1.5 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors group"
+                    className="p-1.5 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors group"
                     title="Edit Team"
                   >
                     <Edit2 className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   </button>
                   <button
                     onClick={() => handleDeleteClick(team)}
-                    className="p-1.5 hover:bg-red-500/10 rounded-lg text-muted-foreground hover:text-red-500 transition-colors group"
+                    className="p-1.5 hover:bg-red-500/10 rounded-sm text-muted-foreground hover:text-red-500 transition-colors group"
                     title="Delete Team"
                   >
                     <Trash2 className="h-4 w-4 group-hover:scale-110 transition-transform" />
@@ -330,8 +330,8 @@ const Teams = () => {
               <div className="space-y-3">
                 {/* College */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-secondary/50 flex items-center justify-center flex-shrink-0">
-                    <span className="text-xs font-bold text-muted-foreground">🎓</span>
+                  <div className="w-8 h-8 rounded-sm bg-secondary/50 flex items-center justify-center flex-shrink-0">
+                    <GraduationCap className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">College</p>
@@ -360,8 +360,8 @@ const Teams = () => {
 
                 {/* Phone */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-secondary/50 flex items-center justify-center flex-shrink-0">
-                    <span className="text-xs font-bold text-muted-foreground">📱</span>
+                  <div className="w-8 h-8 rounded-sm bg-secondary/50 flex items-center justify-center flex-shrink-0">
+                    <Phone className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">Phone</p>
@@ -371,13 +371,13 @@ const Teams = () => {
 
                 {/* Members */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
                     <Users className="h-4 w-4 text-[rgb(var(--accent-rgb))]" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">Members</p>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-[rgba(var(--accent-rgb),0.1)] text-[rgb(var(--accent-rgb))] font-medium text-xs">
+                      <span className="px-2 py-0.5 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] text-[rgb(var(--accent-rgb))] font-medium text-xs">
                         {team.members?.length || 0} members
                       </span>
                       <div className="flex -space-x-1">
@@ -505,8 +505,8 @@ const Teams = () => {
         title="Copy Teams From Another Event"
       >
         <div className="space-y-4 py-2">
-          <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 rounded-lg">
-            <p className="text-sm text-cyan-400">
+          <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-sm">
+            <p className="text-sm text-red-400">
               Copying teams to: <strong>{selectedEvent?.title}</strong>
             </p>
           </div>
@@ -516,7 +516,7 @@ const Teams = () => {
             <select
               value={sourceEventId}
               onChange={(e) => setSourceEventId(e.target.value)}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             >
               <option value="">-- Choose an event --</option>
               {allEvents.map((event) => (
@@ -548,7 +548,7 @@ const Teams = () => {
                 </div>
               </div>
 
-              <div className="max-h-[300px] overflow-y-auto border border-border rounded-xl bg-secondary/30 divide-y divide-border scrollbar-premium">
+              <div className="max-h-[300px] overflow-y-auto border border-border rounded-sm bg-secondary/30 divide-y divide-border scrollbar-premium">
                 {isLoadingSourceTeams ? (
                   <div className="flex flex-col items-center justify-center py-10 gap-3">
                     <div className="w-8 h-8 rounded-full border-2 border-muted border-t-[rgb(var(--accent-rgb))] animate-spin" />
@@ -586,7 +586,7 @@ const Teams = () => {
             </div>
           )}
 
-          <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg flex gap-3">
+          <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-sm flex gap-3">
             <div className="flex-shrink-0 mt-0.5">
               <svg className="h-5 w-5 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />

@@ -215,15 +215,15 @@ const EventDetails = () => {
             label: "Registered Teams",
             value: event.team_count || 0,
             icon: Users,
-            color: "text-blue-500",
-            bg: "bg-blue-500/10",
+            color: "text-orange-500",
+            bg: "bg-orange-500/10",
           },
           {
             label: "Active Quizzes",
             value: event.quiz_count || 0,
             icon: Trophy,
-            color: "text-purple-500",
-            bg: "bg-purple-500/10",
+            color: "text-rose-500",
+            bg: "bg-rose-500/10",
           },
           {
             label: "Issues/Tasks",
@@ -240,9 +240,9 @@ const EventDetails = () => {
             bg: "bg-green-500/10",
           },
         ].map((stat, i) => (
-          <div key={i} className="p-4 rounded-xl border border-border bg-card">
+          <div key={i} className="p-4 rounded-sm border border-border bg-card">
             <div className="flex items-center justify-between mb-2">
-              <div className={`p-2 rounded-lg ${stat.bg} ${stat.color}`}>
+              <div className={`p-2 rounded-sm ${stat.bg} ${stat.color}`}>
                 <stat.icon className="h-4 w-4" />
               </div>
               <span className="text-2xl font-bold">{stat.value}</span>
@@ -263,7 +263,7 @@ const EventDetails = () => {
         </div>
 
         {rounds.length === 0 ? (
-          <div className="border border-dashed border-border rounded-xl p-8 text-center bg-secondary/20">
+          <div className="border border-dashed border-border rounded-sm p-8 text-center bg-secondary/20">
             <div className="mx-auto w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-3">
               <Zap className="h-6 w-6 text-muted-foreground" />
             </div>
@@ -277,7 +277,7 @@ const EventDetails = () => {
             {rounds.map((round) => (
               <div
                 key={round.roundNumber}
-                className="group relative flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:shadow-md transition-all"
+                className="group relative flex items-center gap-4 p-4 rounded-sm border border-border bg-card hover:shadow-md transition-all"
               >
                 <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary flex items-center justify-center font-bold text-muted-foreground">
                   {round.roundNumber}
@@ -314,7 +314,7 @@ const EventDetails = () => {
 
                   <div className="text-sm">
                     {round.qualifyTop > 0 ? (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
                         Top {round.qualifyTop} Qualify
                       </span>
                     ) : (
@@ -362,13 +362,13 @@ const EventDetails = () => {
                 <div className="flex items-center gap-2 border-l border-border pl-4">
                   <button
                     onClick={() => handleOpenRoundModal(round)}
-                    className="p-2 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-2 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <Edit2 className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => handleDeleteRound(round.roundNumber)}
-                    className="p-2 hover:bg-red-500/10 rounded-lg text-muted-foreground hover:text-red-500 transition-colors"
+                    className="p-2 hover:bg-red-500/10 rounded-sm text-muted-foreground hover:text-red-500 transition-colors"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -419,7 +419,7 @@ const EventDetails = () => {
               onChange={(e) =>
                 setRoundForm({ ...roundForm, type: e.target.value })
               }
-              className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-lg"
+              className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm"
             >
               <option value="quiz">Quiz Phase</option>
               <option value="issues">Issues / PRs Phase</option>

@@ -155,7 +155,7 @@ const Settings = () => {
       {/* Content */}
       <div className="grid gap-6 md:grid-cols-[240px_1fr]">
         {/* Sidebar Tabs */}
-        <div className="bg-card border border-border rounded-xl p-3 h-fit">
+        <div className="bg-card border border-border rounded-sm p-3 h-fit">
           <nav className="space-y-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -163,7 +163,7 @@ const Settings = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium transition-all ${
                     activeTab === tab.id
                       ? "bg-[rgba(var(--accent-rgb),0.15)] text-[rgb(var(--accent-rgb))]"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
@@ -178,7 +178,7 @@ const Settings = () => {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           {/* Profile Tab */}
           {activeTab === "profile" && (
             <div className="space-y-6">
@@ -193,7 +193,7 @@ const Settings = () => {
 
               {/* Avatar */}
               <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-2xl bg-[rgba(var(--accent-rgb),0.2)] flex items-center justify-center">
+                <div className="w-20 h-20 rounded-md bg-[rgba(var(--accent-rgb),0.2)] flex items-center justify-center">
                   <span className="text-3xl font-bold text-[rgb(var(--accent-rgb))]">
                     {admin?.name?.charAt(0).toUpperCase() || "A"}
                   </span>
@@ -226,7 +226,7 @@ const Settings = () => {
                       name="name"
                       value={profileData.name}
                       onChange={handleProfileChange}
-                      className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                      className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                     />
                   </div>
                   <div className="space-y-2">
@@ -238,7 +238,7 @@ const Settings = () => {
                       name="email"
                       value={profileData.email}
                       onChange={handleProfileChange}
-                      className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                      className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                     />
                   </div>
                 </div>
@@ -285,7 +285,7 @@ const Settings = () => {
                       name="current_password"
                       value={passwordData.current_password}
                       onChange={handlePasswordChange}
-                      className={`w-full px-4 py-2.5 pr-12 bg-secondary/50 border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
+                      className={`w-full px-4 py-2.5 pr-12 bg-secondary/50 border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
                         passwordErrors.current_password
                           ? "border-red-500"
                           : "border-border"
@@ -323,7 +323,7 @@ const Settings = () => {
                       name="new_password"
                       value={passwordData.new_password}
                       onChange={handlePasswordChange}
-                      className={`w-full px-4 py-2.5 pr-12 bg-secondary/50 border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
+                      className={`w-full px-4 py-2.5 pr-12 bg-secondary/50 border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
                         passwordErrors.new_password
                           ? "border-red-500"
                           : "border-border"
@@ -358,7 +358,7 @@ const Settings = () => {
                     name="confirm_password"
                     value={passwordData.confirm_password}
                     onChange={handlePasswordChange}
-                    className={`w-full px-4 py-2.5 bg-secondary/50 border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
+                    className={`w-full px-4 py-2.5 bg-secondary/50 border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] ${
                       passwordErrors.confirm_password
                         ? "border-red-500"
                         : "border-border"
@@ -389,10 +389,10 @@ const Settings = () => {
                 <h3 className="font-medium text-foreground mb-4">
                   Active Sessions
                 </h3>
-                <div className="bg-secondary/30 rounded-xl p-4">
+                <div className="bg-secondary/30 rounded-sm p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-sm bg-green-500/20 flex items-center justify-center">
                         <CheckCircle className="h-5 w-5 text-green-400" />
                       </div>
                       <div>
@@ -404,7 +404,7 @@ const Settings = () => {
                         </p>
                       </div>
                     </div>
-                    <span className="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-lg">
+                    <span className="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-sm">
                       Current
                     </span>
                   </div>
@@ -426,7 +426,7 @@ const Settings = () => {
               </div>
 
               <div className="space-y-4 pt-4 border-t border-border">
-                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-sm">
                   <div>
                     <p className="font-medium text-foreground">
                       Email Notifications
@@ -445,7 +445,7 @@ const Settings = () => {
                   </label>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-sm">
                   <div>
                     <p className="font-medium text-foreground">
                       New Submission Alerts
@@ -464,7 +464,7 @@ const Settings = () => {
                   </label>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-sm">
                   <div>
                     <p className="font-medium text-foreground">
                       PR Review Requests
@@ -483,7 +483,7 @@ const Settings = () => {
                   </label>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-sm">
                   <div>
                     <p className="font-medium text-foreground">
                       System Announcements
@@ -517,14 +517,14 @@ const Settings = () => {
                 <div>
                   <p className="font-medium text-foreground mb-3">Theme</p>
                   <div className="grid grid-cols-2 gap-3">
-                    <button className="p-4 bg-zinc-900 border-2 border-[rgb(var(--accent-rgb))] rounded-xl flex flex-col items-center gap-2 transition-all">
-                      <div className="w-full h-12 bg-zinc-800 rounded-lg flex items-center justify-center">
+                    <button className="p-4 bg-zinc-900 border-2 border-[rgb(var(--accent-rgb))] rounded-sm flex flex-col items-center gap-2 transition-all">
+                      <div className="w-full h-12 bg-zinc-800 rounded-sm flex items-center justify-center">
                         <span className="text-white text-xs">Dark</span>
                       </div>
                       <span className="text-sm text-white">Dark Mode</span>
                     </button>
-                    <button className="p-4 bg-gray-100 border-2 border-border rounded-xl flex flex-col items-center gap-2 transition-all hover:border-border/80">
-                      <div className="w-full h-12 bg-white border border-gray-200 rounded-lg flex items-center justify-center">
+                    <button className="p-4 bg-gray-100 border-2 border-border rounded-sm flex flex-col items-center gap-2 transition-all hover:border-border/80">
+                      <div className="w-full h-12 bg-white border border-gray-200 rounded-sm flex items-center justify-center">
                         <span className="text-gray-900 text-xs">Light</span>
                       </div>
                       <span className="text-sm text-gray-900">Light Mode</span>
@@ -537,15 +537,15 @@ const Settings = () => {
                     Accent Color
                   </p>
                   <div className="flex gap-3">
-                    <button className="w-10 h-10 rounded-xl bg-blue-500 ring-2 ring-offset-2 ring-offset-background ring-blue-500" />
-                    <button className="w-10 h-10 rounded-xl bg-purple-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-purple-500 transition-all" />
-                    <button className="w-10 h-10 rounded-xl bg-green-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-green-500 transition-all" />
-                    <button className="w-10 h-10 rounded-xl bg-orange-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-orange-500 transition-all" />
-                    <button className="w-10 h-10 rounded-xl bg-pink-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-pink-500 transition-all" />
+                    <button className="w-10 h-10 rounded-sm bg-orange-500 ring-2 ring-offset-2 ring-offset-background ring-orange-500" />
+                    <button className="w-10 h-10 rounded-sm bg-rose-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-rose-500 transition-all" />
+                    <button className="w-10 h-10 rounded-sm bg-green-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-green-500 transition-all" />
+                    <button className="w-10 h-10 rounded-sm bg-orange-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-orange-500 transition-all" />
+                    <button className="w-10 h-10 rounded-sm bg-pink-500 hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-pink-500 transition-all" />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl mt-6">
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-sm mt-6">
                   <div>
                     <p className="font-medium text-foreground">Compact Mode</p>
                     <p className="text-sm text-muted-foreground">

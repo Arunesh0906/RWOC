@@ -15,7 +15,7 @@ interface ElectricBorderProps {
 
 export default function ElectricBorder({
     children,
-    color = "#7df9ff",
+    color = "#ef4444",
     speed = 0.4,
     chaos = 0.09,
     thickness = 2,
@@ -23,6 +23,12 @@ export default function ElectricBorder({
     style,
 }: ElectricBorderProps) {
     const id = React.useId();
+    const [mounted, setMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setMounted(true);
+    }, []);
+
     // Sanitize ID for use in selectors/URLs (remove colons)
     const safeId = id.replace(/:/g, "");
     const filterId = `electric-wobble-${safeId}`;
@@ -33,7 +39,8 @@ export default function ElectricBorder({
             className={cn("relative", className)}
             style={style}
         >
-            {/* Electric Border Layer */}
+            {/* Electric Border Layer (client-only to avoid SVG filter ID hydration mismatches) */}
+            {mounted && (
             <div className="absolute inset-0 z-50 overflow-visible pointer-events-none rounded-[inherit]">
                 <svg
                     className="absolute inset-[-20px] w-[calc(100%+40px)] h-[calc(100%+40px)] pointer-events-none overflow-visible"
@@ -119,6 +126,7 @@ export default function ElectricBorder({
                     />
                 </svg>
             </div>
+            )}
 
             {/* Content */}
             <div className="relative z-10 w-full h-full">

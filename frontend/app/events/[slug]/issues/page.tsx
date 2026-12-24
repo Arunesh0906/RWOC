@@ -137,7 +137,7 @@ export default function IssuesPage({ params }) {
               {roundName} is only available to teams who have
               qualified from previous rounds.
             </p>
-            <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 text-sm text-neutral-500">
+            <div className="p-3 rounded-sm bg-neutral-900 border border-neutral-800 text-sm text-neutral-500">
               Current Status:{" "}
               <span className="text-red-400 font-bold uppercase tracking-wider">
                 Not Qualified
@@ -222,7 +222,7 @@ export default function IssuesPage({ params }) {
             animate={{ opacity: 1, y: 0 }}
             className="mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/80 border border-neutral-800 mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-neutral-900/80 border border-neutral-800 mb-6">
               <Github className="w-4 h-4 text-green-400" />
               <span className="text-sm text-neutral-300">{roundName}</span>
             </div>
@@ -246,7 +246,7 @@ export default function IssuesPage({ params }) {
                 <button
                   key={f.value}
                   onClick={() => setStatusFilter(f.value)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${statusFilter === f.value
+                  className={`px-4 py-2 rounded-sm text-sm font-medium transition-all flex items-center gap-2 ${statusFilter === f.value
                       ? "bg-green-600 text-white"
                       : "bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-white border border-neutral-800"
                     }`}
@@ -329,13 +329,13 @@ export default function IssuesPage({ params }) {
                             </CardTitle>
                             {/* Team assignment status badge */}
                             {issue.isAssigned && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-2 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-2 rounded-sm text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
                                 ✓ You are assigned
                               </span>
                             )}
                             {issue.isWaiting && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-2 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
-                                ⏳ In waiting queue
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-2 rounded-sm text-xs font-medium bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+                                In waiting queue
                               </span>
                             )}
                           </div>

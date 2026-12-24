@@ -60,7 +60,7 @@ export const LoadingSpinner = ({ size = "md", className = "" }) => {
 export const Skeleton = ({ className = "", ...props }) => {
   return (
     <div
-      className={`animate-pulse bg-secondary rounded-lg ${className}`}
+      className={`animate-pulse bg-secondary rounded-sm ${className}`}
       {...props}
     />
   );
@@ -102,7 +102,7 @@ export const CardSkeleton = ({ count = 3 }) => {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="bg-card border border-border rounded-xl p-6 space-y-4"
+          className="bg-card border border-border rounded-sm p-6 space-y-4"
         >
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-3 w-1/2" />

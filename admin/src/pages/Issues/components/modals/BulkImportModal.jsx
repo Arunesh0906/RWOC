@@ -34,17 +34,17 @@ const BulkImportModal = () => {
             size="xl"
         >
             <div className="space-y-6">
-                <div className="flex bg-secondary/30 p-1 rounded-xl border border-border">
+                <div className="flex bg-secondary/30 p-1 rounded-sm border border-border">
                     <button
                         onClick={() => updateBulkData({ mode: "urls" })}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition-all ${bulkData.mode === "urls" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-sm text-sm font-medium transition-all ${bulkData.mode === "urls" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                     >
                         <Search className="h-4 w-4" />
                         Specific URLs
                     </button>
                     <button
                         onClick={() => updateBulkData({ mode: "repo" })}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition-all ${bulkData.mode === "repo" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-sm text-sm font-medium transition-all ${bulkData.mode === "repo" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                     >
                         <GitBranch className="h-4 w-4" />
                         Repository Scan
@@ -60,7 +60,7 @@ const BulkImportModal = () => {
                                 onChange={(e) => updateBulkData({ urls: e.target.value })}
                                 placeholder="https://github.com/vknow360/Rwoc_Backend/issues/1"
                                 rows={5}
-                                className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none font-mono text-xs"
+                                className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none font-mono text-xs"
                             />
                         </div>
                     </div>
@@ -75,7 +75,7 @@ const BulkImportModal = () => {
                                     value={bulkData.repoUrl}
                                     onChange={(e) => updateBulkData({ repoUrl: e.target.value })}
                                     placeholder="https://github.com/vknow360/Rwoc_Backend"
-                                    className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                                    className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                                 />
                             </div>
                         </div>
@@ -89,13 +89,13 @@ const BulkImportModal = () => {
                                 value={bulkData.token}
                                 onChange={(e) => updateBulkData({ token: e.target.value })}
                                 placeholder="ghp_xxxxxxxxxxxx"
-                                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                             />
                         </div>
                     </div>
                 )}
 
-                <div className="p-4 bg-[rgba(var(--accent-rgb),0.05)] rounded-xl border border-[rgba(var(--accent-rgb),0.2)]">
+                <div className="p-4 bg-[rgba(var(--accent-rgb),0.05)] rounded-sm border border-[rgba(var(--accent-rgb),0.2)]">
                     <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Default Settings for Imported Issues</h4>
                     <div className="grid grid-cols-3 gap-4">
                         <div className="space-y-1.5">
@@ -103,7 +103,7 @@ const BulkImportModal = () => {
                             <select
                                 value={bulkData.defaults.difficulty}
                                 onChange={(e) => updateBulkData({ defaults: { ...bulkData.defaults, difficulty: e.target.value } })}
-                                className="w-full px-3 py-1.5 bg-card border border-border rounded-lg text-xs"
+                                className="w-full px-3 py-1.5 bg-card border border-border rounded-sm text-xs"
                             >
                                 <option value="easy">Easy</option>
                                 <option value="medium">Medium</option>
@@ -116,7 +116,7 @@ const BulkImportModal = () => {
                                 type="number"
                                 value={bulkData.defaults.points}
                                 onChange={(e) => updateBulkData({ defaults: { ...bulkData.defaults, points: parseInt(e.target.value) } })}
-                                className="w-full px-3 py-1.5 bg-card border border-border rounded-lg text-xs"
+                                className="w-full px-3 py-1.5 bg-card border border-border rounded-sm text-xs"
                             />
                         </div>
                         <div className="space-y-1.5">
@@ -125,7 +125,7 @@ const BulkImportModal = () => {
                                 type="number"
                                 value={bulkData.defaults.max_submissions}
                                 onChange={(e) => updateBulkData({ defaults: { ...bulkData.defaults, max_submissions: parseInt(e.target.value) } })}
-                                className="w-full px-3 py-1.5 bg-card border border-border rounded-lg text-xs"
+                                className="w-full px-3 py-1.5 bg-card border border-border rounded-sm text-xs"
                             />
                         </div>
                     </div>
@@ -170,7 +170,7 @@ const BulkImportModal = () => {
                             {bulkData.issues.map((issue, idx) => (
                                 <div
                                     key={idx}
-                                    className={`p-3 rounded-xl border transition-all ${issue.selected ? "bg-[rgba(var(--accent-rgb),0.05)] border-[rgb(var(--accent-rgb))]" : "bg-card/50 border-border"}`}
+                                    className={`p-3 rounded-sm border transition-all ${issue.selected ? "bg-[rgba(var(--accent-rgb),0.05)] border-[rgb(var(--accent-rgb))]" : "bg-card/50 border-border"}`}
                                 >
                                     <div className="flex items-start gap-3">
                                         <input
@@ -200,7 +200,7 @@ const BulkImportModal = () => {
                                                 const newIssues = bulkData.issues.filter((_, i) => i !== idx);
                                                 updateBulkData({ issues: newIssues });
                                             }}
-                                            className="p-1.5 hover:bg-red-500/20 text-muted-foreground hover:text-red-500 rounded-lg transition-colors"
+                                            className="p-1.5 hover:bg-red-500/20 text-muted-foreground hover:text-red-500 rounded-sm transition-colors"
                                         >
                                             <Trash2 className="h-3.5 w-3.5" />
                                         </button>

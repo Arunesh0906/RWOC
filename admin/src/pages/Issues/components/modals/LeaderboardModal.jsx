@@ -20,13 +20,13 @@ const LeaderboardModal = () => {
         >
             <div className="space-y-4">
                 {(leaderboard || []).length === 0 ? (
-                    <div className="p-12 text-center bg-secondary/30 rounded-2xl border border-dashed border-border">
+                    <div className="p-12 text-center bg-secondary/30 rounded-md border border-dashed border-border">
                         <Trophy className="h-12 w-12 mx-auto text-muted-foreground opacity-20 mb-3" />
                         <p className="text-muted-foreground font-medium">No leaderboard data available yet</p>
                         <p className="text-xs text-muted-foreground/60 mt-1">Teams will appear here once points are awarded</p>
                     </div>
                 ) : (
-                    <div className="space-y-2 border border-border rounded-xl overflow-hidden shadow-sm">
+                    <div className="space-y-2 border border-border rounded-sm overflow-hidden shadow-sm">
                         <div className="grid grid-cols-12 gap-4 px-4 py-3 bg-secondary/50 border-b border-border text-[10px] uppercase tracking-wider font-bold text-muted-foreground">
                             <div className="col-span-1">#</div>
                             <div className="col-span-8">Team</div>
@@ -36,7 +36,7 @@ const LeaderboardModal = () => {
                             {(leaderboard || []).map((entry, idx) => (
                                 <div key={entry.teamId || idx} className={`grid grid-cols-12 gap-4 px-4 py-4 items-center border-b border-border/50 last:border-0 hover:bg-secondary/20 transition-colors ${idx < 3 ? "bg-[rgb(var(--accent-rgb),0.02)]" : ""}`}>
                                     <div className="col-span-1">
-                                        {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : <span className="text-xs font-mono text-muted-foreground ml-1">{idx + 1}</span>}
+                                        <span className={`text-xs font-mono font-semibold ml-1 ${idx === 0 ? "text-red-400" : idx < 3 ? "text-foreground" : "text-muted-foreground"}`}>#{idx + 1}</span>
                                     </div>
                                     <div className="col-span-8 flex flex-col min-w-0">
                                         <span className="font-bold text-foreground text-sm truncate">{entry.teamName}</span>
@@ -51,9 +51,9 @@ const LeaderboardModal = () => {
                     </div>
                 )}
 
-                <div className="p-3 bg-blue-500/5 border border-blue-500/10 rounded-lg flex gap-3">
-                    <Info className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
-                    <p className="text-[10px] text-blue-400/80 leading-relaxed italic">
+                <div className="p-3 bg-orange-500/5 border border-orange-500/10 rounded-sm flex gap-3">
+                    <Info className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
+                    <p className="text-[10px] text-orange-400/80 leading-relaxed italic">
                         Leaderboard updates in real-time as admins approve PRs and award points.
                         Ties are resolved based on the time of the last successful submission.
                     </p>

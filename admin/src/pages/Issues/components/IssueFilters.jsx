@@ -54,13 +54,13 @@ const IssueFilters = () => {
                         placeholder="Search issues..."
                         value={filters.search}
                         onChange={(e) => setFilter("search", e.target.value)}
-                        className="w-full pl-9 pr-4 py-1.5 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]"
+                        className="w-full pl-9 pr-4 py-1.5 bg-card border border-border rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]"
                     />
                 </div>
                 <select
                     value={filters.status}
                     onChange={(e) => setFilter("status", e.target.value)}
-                    className="px-3 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground focus:outline-none"
+                    className="px-3 py-1.5 bg-card border border-border rounded-sm text-xs text-foreground focus:outline-none"
                 >
                     <option value="all">All Status</option>
                     <option value="open">Open</option>
@@ -70,7 +70,7 @@ const IssueFilters = () => {
             </div>
 
             {filteredIssues.length > pagination.limit && (
-                <div className="flex items-center gap-4 bg-card/50 px-3 py-1.5 rounded-lg border border-border">
+                <div className="flex items-center gap-4 bg-card/50 px-3 py-1.5 rounded-sm border border-border">
                     <p className="text-[10px] text-muted-foreground">
                         Showing {(pagination.page - 1) * pagination.limit + 1}-{Math.min(pagination.page * pagination.limit, filteredIssues.length)} of {filteredIssues.length}
                     </p>

@@ -80,7 +80,7 @@ const Submissions = () => {
       sortable: true,
       render: (value, submission) => (
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+          <div className="w-9 h-9 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
             <FileCheck className="h-4 w-4 text-[rgb(var(--accent-rgb))]" />
           </div>
           <div className="min-w-0">
@@ -102,7 +102,7 @@ const Submissions = () => {
               href={value}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 rounded-sm bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
               title="Submission"
             >
               <ExternalLink className="h-4 w-4" />
@@ -113,7 +113,7 @@ const Submissions = () => {
               href={submission.demo_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-400 transition-colors"
+              className="p-1.5 rounded-sm bg-green-500/20 hover:bg-green-500/30 text-green-400 transition-colors"
               title="Demo"
             >
               <Eye className="h-4 w-4" />
@@ -152,7 +152,7 @@ const Submissions = () => {
   ];
 
   if (!selectedEvent) return <EmptyState icon={AlertCircle} title="No Event Selected" description="Please select an event to view submissions." />;
-  if (loading) return <div className="space-y-6"><LoadingSkeleton className="h-8 w-48" /><LoadingSkeleton className="h-96 rounded-xl" /></div>;
+  if (loading) return <div className="space-y-6"><LoadingSkeleton className="h-8 w-48" /><LoadingSkeleton className="h-96 rounded-sm" /></div>;
 
   return (
     <div className="space-y-6">
@@ -161,8 +161,8 @@ const Submissions = () => {
           <h1 className="text-2xl font-bold text-foreground">Submissions</h1>
           <p className="text-muted-foreground text-sm mt-1">Project submissions for {selectedEvent.title}</p>
         </div>
-        <div className="bg-card border border-border px-4 py-2 rounded-xl flex items-center gap-3">
-          <FileCheck className="h-4 w-4 text-blue-400" />
+        <div className="bg-card border border-border px-4 py-2 rounded-sm flex items-center gap-3">
+          <FileCheck className="h-4 w-4 text-orange-400" />
           <span className="text-sm border-r border-border pr-3">Submissions: <strong>{submissions.length}</strong></span>
           <span className="text-sm text-yellow-400">Review: Offline</span>
         </div>
@@ -175,7 +175,7 @@ const Submissions = () => {
           placeholder="Search by team or project..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+          className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
         />
       </div>
 
@@ -197,19 +197,19 @@ const Submissions = () => {
 
             <div className="flex gap-3">
               {selectedSubmission.submission_url && (
-                <a href={selectedSubmission.submission_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-secondary/50 hover:bg-secondary rounded-xl text-muted-foreground hover:text-foreground transition-colors">
+                <a href={selectedSubmission.submission_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-secondary/50 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors">
                   <ExternalLink className="h-4 w-4" /> Repository
                 </a>
               )}
               {selectedSubmission.demo_url && (
-                <a href={selectedSubmission.demo_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-green-500/20 hover:bg-green-500/30 rounded-xl text-green-400 transition-colors">
+                <a href={selectedSubmission.demo_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-green-500/20 hover:bg-green-500/30 rounded-sm text-green-400 transition-colors">
                   <Eye className="h-4 w-4" /> Demo
                 </a>
               )}
             </div>
 
-            {selectedSubmission.description && <div className="space-y-2"><h4 className="text-sm font-medium text-foreground">Description</h4><p className="text-sm text-muted-foreground bg-secondary/50 rounded-xl p-4">{selectedSubmission.description}</p></div>}
-            {selectedSubmission.content && <div className="space-y-2"><h4 className="text-sm font-medium text-foreground">Note</h4><p className="text-sm text-muted-foreground bg-secondary/50 rounded-xl p-4 whitespace-pre-wrap">{selectedSubmission.content}</p></div>}
+            {selectedSubmission.description && <div className="space-y-2"><h4 className="text-sm font-medium text-foreground">Description</h4><p className="text-sm text-muted-foreground bg-secondary/50 rounded-sm p-4">{selectedSubmission.description}</p></div>}
+            {selectedSubmission.content && <div className="space-y-2"><h4 className="text-sm font-medium text-foreground">Note</h4><p className="text-sm text-muted-foreground bg-secondary/50 rounded-sm p-4 whitespace-pre-wrap">{selectedSubmission.content}</p></div>}
 
             <div className="text-xs text-muted-foreground pt-4 border-t border-border text-center">
               Submitted: {formatDate(selectedSubmission.submitted_at)}

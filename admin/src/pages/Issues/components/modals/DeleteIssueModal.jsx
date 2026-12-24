@@ -24,7 +24,7 @@ const DeleteIssueModal = () => {
             size="md"
         >
             <div className="space-y-4">
-                <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+                <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-sm">
                     <AlertCircle className="h-6 w-6 text-red-500 shrink-0" />
                     <div>
                         <p className="font-semibold text-red-500">Are you absolutely sure?</p>

@@ -148,12 +148,12 @@ const AuditLogs = () => {
         return "bg-green-500/20 text-green-400 border-green-500/30";
       case "update":
       case "updated":
-        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
+        return "bg-orange-500/20 text-orange-400 border-orange-500/30";
       case "delete":
       case "deleted":
         return "bg-red-500/20 text-red-400 border-red-500/30";
       case "login":
-        return "bg-purple-500/20 text-purple-400 border-purple-500/30";
+        return "bg-rose-500/20 text-rose-400 border-rose-500/30";
       case "logout":
         return "bg-orange-500/20 text-orange-400 border-orange-500/30";
       default:
@@ -188,7 +188,7 @@ const AuditLogs = () => {
         </div>
         <div className="space-y-3">
           {[1, 2, 3, 4, 5].map((i) => (
-            <LoadingSkeleton key={i} className="h-20 rounded-xl" />
+            <LoadingSkeleton key={i} className="h-20 rounded-sm" />
           ))}
         </div>
       </div>
@@ -222,7 +222,7 @@ const AuditLogs = () => {
             placeholder="Search logs..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+            className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
           />
         </div>
         <select
@@ -231,7 +231,7 @@ const AuditLogs = () => {
             setActionFilter(e.target.value);
             setPagination((prev) => ({ ...prev, page: 1 }));
           }}
-          className="px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+          className="px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
         >
           <option value="all">All Actions</option>
           <option value="create">Create</option>
@@ -244,10 +244,10 @@ const AuditLogs = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-              <ScrollText className="h-5 w-5 text-blue-400" />
+            <div className="w-10 h-10 rounded-sm bg-orange-500/20 flex items-center justify-center">
+              <ScrollText className="h-5 w-5 text-orange-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">
@@ -257,9 +257,9 @@ const AuditLogs = () => {
             </div>
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-sm bg-green-500/20 flex items-center justify-center">
               <Plus className="h-5 w-5 text-green-400" />
             </div>
             <div>
@@ -273,9 +273,9 @@ const AuditLogs = () => {
             </div>
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-sm bg-yellow-500/20 flex items-center justify-center">
               <Edit className="h-5 w-5 text-yellow-400" />
             </div>
             <div>
@@ -289,9 +289,9 @@ const AuditLogs = () => {
             </div>
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-sm bg-red-500/20 flex items-center justify-center">
               <Trash2 className="h-5 w-5 text-red-400" />
             </div>
             <div>
@@ -319,13 +319,13 @@ const AuditLogs = () => {
           {filteredLogs.map((log) => (
             <div
               key={log._id}
-              className="bg-card border border-border rounded-xl overflow-hidden transition-all hover:border-border/80"
+              className="bg-card border border-border rounded-sm overflow-hidden transition-all hover:border-border/80"
             >
               {/* Main Row */}
               <div className="p-4 flex items-center gap-4">
                 {/* Action Badge */}
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border ${getActionColor(log.action)}`}
+                  className={`w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0 border ${getActionColor(log.action)}`}
                 >
                   {getActionIcon(log.action)}
                 </div>
@@ -430,7 +430,7 @@ const AuditLogs = () => {
                       <p className="text-xs text-muted-foreground mb-2">
                         Details:
                       </p>
-                      <pre className="text-xs bg-background p-3 rounded-lg overflow-x-auto text-foreground">
+                      <pre className="text-xs bg-background p-3 rounded-sm overflow-x-auto text-foreground">
                         {JSON.stringify(log.details, null, 2)}
                       </pre>
                     </div>
@@ -482,7 +482,7 @@ const AuditLogs = () => {
             {/* Header */}
             <div className="flex items-center gap-4">
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center border ${getActionColor(selectedLog.action)}`}
+                className={`w-12 h-12 rounded-sm flex items-center justify-center border ${getActionColor(selectedLog.action)}`}
               >
                 {getActionIcon(selectedLog.action)}
               </div>
@@ -536,7 +536,7 @@ const AuditLogs = () => {
             {selectedLog.resourceId && (
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground">Resource ID</p>
-                <p className="text-foreground font-mono text-sm bg-secondary/50 px-3 py-2 rounded-lg">
+                <p className="text-foreground font-mono text-sm bg-secondary/50 px-3 py-2 rounded-sm">
                   {selectedLog.resourceId}
                 </p>
               </div>
@@ -547,7 +547,7 @@ const AuditLogs = () => {
               Object.keys(selectedLog.details).length > 0 && (
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-foreground">Details</p>
-                  <pre className="text-xs bg-secondary/50 p-4 rounded-xl overflow-x-auto text-foreground">
+                  <pre className="text-xs bg-secondary/50 p-4 rounded-sm overflow-x-auto text-foreground">
                     {JSON.stringify(selectedLog.details, null, 2)}
                   </pre>
                 </div>

@@ -214,7 +214,7 @@ export default function QuizDetailPage({ params }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-400" />
       </div>
     );
   }
@@ -308,8 +308,8 @@ export default function QuizDetailPage({ params }) {
                       key={idx}
                       type="button"
                       className={`text-left p-3 rounded border transition-colors ${selectedOptionIndex === idx
-                        ? "border-cyan-400 bg-cyan-500/10"
-                        : "border-neutral-700 hover:border-cyan-500/50"
+                        ? "border-red-400 bg-red-500/10"
+                        : "border-neutral-700 hover:border-red-500/50"
                         }`}
                       onClick={() => {
                         if (liveQuestion.hasAnswered || liveQuestion.remainingTime === 0) return;
@@ -374,7 +374,7 @@ export default function QuizDetailPage({ params }) {
                             {entry?.teamId?.teamName || "Unknown"}
                           </span>
                         </div>
-                        <span className="text-cyan-400 font-semibold">
+                        <span className="text-red-400 font-semibold">
                           {entry?.totalScore ?? 0} pts
                         </span>
                       </div>
@@ -404,7 +404,7 @@ export default function QuizDetailPage({ params }) {
         >
           <Link
             href={`/events/${slug}/quizzes`}
-            className="text-cyan-400 hover:text-cyan-300 text-sm mb-2 inline-block"
+            className="text-red-400 hover:text-red-300 text-sm mb-2 inline-block"
           >
             ← Back to Quizzes
           </Link>
@@ -421,9 +421,9 @@ export default function QuizDetailPage({ params }) {
             animate={{ opacity: 1 }}
             className="mb-6"
           >
-            <Card className="border-cyan-500/20 bg-cyan-500/5">
+            <Card className="border-red-500/20 bg-red-500/5">
               <CardContent className="p-4 flex items-center gap-3">
-                <Clock className="w-5 h-5 text-cyan-400" />
+                <Clock className="w-5 h-5 text-red-400" />
                 <span className="text-white font-medium">
                   Time Remaining: {formatTime(timeLeft)}
                 </span>
@@ -437,7 +437,7 @@ export default function QuizDetailPage({ params }) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center gap-3"
+            className="mb-6 p-4 rounded-sm bg-green-500/10 border border-green-500/20 flex items-center gap-3"
           >
             <CheckCircle className="w-5 h-5 text-green-400" />
             <p className="text-green-400">{success}</p>
@@ -475,8 +475,8 @@ export default function QuizDetailPage({ params }) {
                       return (
                         <label
                           key={optIdx}
-                          className={`flex items-center gap-3 p-3 rounded-lg border transition-all cursor-pointer ${answers[idx] === optionText
-                            ? "border-cyan-500 bg-cyan-500/10"
+                          className={`flex items-center gap-3 p-3 rounded-sm border transition-all cursor-pointer ${answers[idx] === optionText
+                            ? "border-red-500 bg-red-500/10"
                             : "border-neutral-700 hover:border-neutral-600"
                             }`}
                         >
@@ -488,7 +488,7 @@ export default function QuizDetailPage({ params }) {
                             onChange={(e) =>
                               handleAnswerChange(idx, e.target.value)
                             }
-                            className="text-cyan-500"
+                            className="text-red-500"
                           />
                           <span className="text-white">{optionText}</span>
                         </label>
@@ -503,7 +503,7 @@ export default function QuizDetailPage({ params }) {
 
         {/* Submit Button */}
         <div className="sticky bottom-4">
-          <Card className="border-cyan-500/20">
+          <Card className="border-red-500/20">
             <CardContent className="p-4">
               {error && <p className="text-red-400 text-sm mb-3">{error}</p>}
               <Button

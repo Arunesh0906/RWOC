@@ -51,12 +51,12 @@ export const FloatingNav = ({ navItems, className }) => {
                         )}
                     >
                         <span className="block sm:hidden">{navItem.icon}</span>
-                        <span className="hidden sm:block text-sm font-medium hover:text-cyan-400 transition-colors">{navItem.name}</span>
+                        <span className="hidden sm:block text-sm font-medium hover:text-red-400 transition-colors">{navItem.name}</span>
                     </Link>
                 ))}
-                <button className="border text-sm font-medium relative border-neutral-200 dark:border-white/[0.2] text-black dark:text-white px-4 py-2 rounded-full">
+                <button className="border text-sm font-medium relative border-neutral-200 dark:border-white/[0.2] text-black dark:text-white px-4 py-2 rounded-sm">
                     <span>Login</span>
-                    <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent  h-px" />
+                    <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-red-500 to-transparent  h-px" />
                 </button>
             </motion.div>
         </AnimatePresence>
@@ -80,8 +80,8 @@ export const BackgroundBeamsWithCollision = ({ children, className }) => {
         >
             {/* Simulating beams with simple animated gradients for performance & 'collision' effect simulation via hover */}
             <div className="absolute inset-0 bg-transparent pointer-events-none">
-                <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-cyan-500/50 to-transparent w-px h-[50vh] animate-beam-1" />
-                <div className="absolute top-0 right-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-cyan-500/50 to-transparent w-px h-[30vh] animate-beam-2" />
+                <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-red-500/50 to-transparent w-px h-[50vh] animate-beam-1" />
+                <div className="absolute top-0 right-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-red-500/50 to-transparent w-px h-[30vh] animate-beam-2" />
             </div>
 
             {/* Mouse reactive glow */}
@@ -107,7 +107,7 @@ const MouseGlow = () => {
         return () => window.removeEventListener("mousemove", handler)
     }, []);
 
-    const background = useMotionTemplate`radial-gradient(600px circle at ${x}px ${y}px, rgba(6, 182, 212, 0.15), transparent 80%)`;
+    const background = useMotionTemplate`radial-gradient(600px circle at ${x}px ${y}px, rgba(239, 68, 68, 0.15), transparent 80%)`;
 
     return (
         <motion.div className="pointer-events-none absolute inset-0 z-10 transition duration-300" style={{ background }} />
@@ -146,7 +146,7 @@ export const TypewriterEffect = ({ words, className, cursorClassName }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
-                className={cn("inline-block rounded-sm w-[4px] h-4 md:h-6 lg:h-10 bg-cyan-500", cursorClassName)}
+                className={cn("inline-block rounded-sm w-[4px] h-4 md:h-6 lg:h-10 bg-red-500", cursorClassName)}
             />
         </div>
     );
@@ -158,7 +158,7 @@ export const TypewriterEffect = ({ words, className, cursorClassName }) => {
 export const TextShimmer = ({ text, className, shimmerWidth = "100px" }) => {
     return (
         <div className={cn("relative overflow-hidden inline-block", className)} style={{ "--shimmer-width": shimmerWidth } as React.CSSProperties}>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-500 via-white to-neutral-500 animate-shimmer bg-[length:200%_100%]">
+            <span className="text-white">
                 {text}
             </span>
         </div>
@@ -196,7 +196,7 @@ export const ButtonMovingBorder = ({ children, containerClassName, borderClassNa
                     }}
                     style={{ borderRadius: `0.875rem` }}
                     className={cn(
-                        "w-[200%] h-[200%] absolute -top-1/2 -left-1/2 bg-[conic-gradient(from_90deg_at_50%_50%,#06b6d4_0%,#3b82f6_50%,#06b6d4_100%)] opacity-80 group-hover:opacity-100 transition-opacity",
+                        "w-[200%] h-[200%] absolute -top-1/2 -left-1/2 bg-[conic-gradient(from_90deg_at_50%_50%,#ef4444_0%,#f43f5e_50%,#ef4444_100%)] opacity-80 group-hover:opacity-100 transition-opacity",
                         borderClassName
                     )}
                 />
@@ -327,7 +327,7 @@ export const BentoGridItem = ({
     return (
         <div
             className={cn(
-                "row-span-1 rounded-xl group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none p-4 dark:bg-black dark:border-white/[0.2] bg-white border border-transparent justify-between flex flex-col space-y-4",
+                "row-span-1 rounded-sm group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none p-4 dark:bg-black dark:border-white/[0.2] bg-white border border-transparent justify-between flex flex-col space-y-4",
                 className
             )}
         >
@@ -363,7 +363,7 @@ export const GlowingStarsBackgroundCard = ({
                 setMouseEnter(false);
             }}
             className={cn(
-                "bg-[linear-gradient(110deg,#333_0.6%,#222)] p-4 max-w-md max-h-[20rem] h-full w-full rounded-xl border border-[#EAEAEA] dark:border-neutral-600",
+                "bg-[linear-gradient(110deg,#333_0.6%,#222)] p-4 max-w-md max-h-[20rem] h-full w-full rounded-sm border border-[#EAEAEA] dark:border-neutral-600",
                 className
             )}
         >
@@ -488,7 +488,7 @@ const Glow = ({ delay }) => {
             exit={{
                 opacity: 0,
             }}
-            className="absolute  left-1/2 -translate-x-1/2 z-10 h-[4px] w-[4px] rounded-full bg-cyan-500 blur-[1px] shadow-2xl shadow-cyan-400"
+            className="absolute  left-1/2 -translate-x-1/2 z-10 h-[4px] w-[4px] rounded-full bg-red-500 blur-[1px] shadow-2xl shadow-red-400"
         />
     );
 };
@@ -575,7 +575,7 @@ export const InfiniteMovingCards = ({
             >
                 {items.map((item, idx) => (
                     <li
-                        className="w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-slate-700 px-8 py-6 md:w-[450px]"
+                        className="w-[350px] max-w-full relative rounded-md border border-b-0 flex-shrink-0 border-slate-700 px-8 py-6 md:w-[450px]"
                         style={{
                             background:
                                 "linear-gradient(180deg, var(--slate-800), var(--slate-900)",
@@ -810,7 +810,7 @@ export const LampContainer = ({ children, className }) => {
                     style={{
                         backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops))`,
                     }}
-                    className="absolute inset-auto right-1/2 h-56 overflow-visible w-[30rem] bg-gradient-conic from-blue-500 via-transparent to-transparent text-white [--conic-position:from_70deg_at_center_top]"
+                    className="absolute inset-auto right-1/2 h-56 overflow-visible w-[30rem] bg-gradient-conic from-rose-500 via-transparent to-transparent text-white [--conic-position:from_70deg_at_center_top]"
                 >
                     <div className="absolute w-[100%] left-0 bg-black h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
                     <div className="absolute w-40 h-[100%] left-0 bg-black bottom-0 z-20 [mask-image:linear-gradient(to_right,white,transparent)]" />
@@ -826,7 +826,7 @@ export const LampContainer = ({ children, className }) => {
                     style={{
                         backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops))`,
                     }}
-                    className="absolute inset-auto left-1/2 h-56 w-[30rem] bg-gradient-conic from-transparent via-transparent to-blue-500 text-white [--conic-position:from_290deg_at_center_top]"
+                    className="absolute inset-auto left-1/2 h-56 w-[30rem] bg-gradient-conic from-transparent via-transparent to-rose-500 text-white [--conic-position:from_290deg_at_center_top]"
                 >
                     <div className="absolute w-40 h-[100%] right-0 bg-black bottom-0 z-20 [mask-image:linear-gradient(to_left,white,transparent)]" />
                     <div className="absolute w-[100%] right-0 bg-black h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
@@ -966,7 +966,7 @@ export const WavyBackground = ({
         "#0080ff",
         "#00a3ff",
         "#3d5afe",
-        "#60a5fa",
+        "#fb7185",
     ];
 
     const drawWave = (n) => {

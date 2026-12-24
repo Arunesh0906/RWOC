@@ -89,7 +89,7 @@ const Login = () => {
 
       {/* Login Card with Animated Gradient Border */}
       <BackgroundGradient containerClassName="w-full max-w-md z-10 m-4">
-        <div className="bg-card rounded-3xl p-10 border border-border">
+        <div className="bg-card rounded-md p-10 border border-border">
           {/* Header Section */}
           <div className="text-center space-y-6 mb-10">
             {/* Icon */}
@@ -99,7 +99,7 @@ const Login = () => {
                   <Shield className="h-10 w-10" />
                 </div>
                 {/* Subtle glow */}
-                <div className="absolute inset-0 rounded-2xl bg-[rgba(var(--accent-rgb),0.2)] blur-2xl opacity-50" />
+                <div className="absolute inset-0 rounded-md bg-[rgba(var(--accent-rgb),0.2)] blur-2xl opacity-50" />
               </div>
             </FloatingElement>
 
@@ -150,7 +150,7 @@ const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-1 rounded-lg hover:bg-secondary z-10"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-1 rounded-sm hover:bg-secondary z-10"
                 >
                   {showPassword ? (
                     <EyeOff className="h-5 w-5" />
@@ -163,7 +163,7 @@ const Login = () => {
 
             {/* Error Message */}
             {error && (
-              <div className="flex items-center gap-3 p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive text-sm fade-in">
+              <div className="flex items-center gap-3 p-4 bg-destructive/10 border border-destructive/20 rounded-sm text-destructive text-sm fade-in">
                 <AlertCircle className="h-5 w-5 flex-shrink-0" />
                 {error}
               </div>

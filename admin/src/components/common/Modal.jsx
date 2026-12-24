@@ -56,7 +56,7 @@ const Modal = ({
 
       {/* Modal Content */}
       <div
-        className={`relative w-full ${sizeClasses[size]} mx-4 bg-card border border-border rounded-2xl shadow-2xl animate-in fade-in-0 zoom-in-95 duration-200`}
+        className={`relative w-full ${sizeClasses[size]} mx-4 bg-card border border-border rounded-md shadow-2xl animate-in fade-in-0 zoom-in-95 duration-200`}
       >
         {/* Header */}
         {(title || showCloseButton) && (
@@ -67,7 +67,7 @@ const Modal = ({
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-secondary rounded-lg transition-colors text-muted-foreground hover:text-foreground"
+                className="p-2 hover:bg-secondary rounded-sm transition-colors text-muted-foreground hover:text-foreground"
               >
                 <X className="h-5 w-5" />
               </button>

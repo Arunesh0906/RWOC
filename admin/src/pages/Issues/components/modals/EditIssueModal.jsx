@@ -38,7 +38,7 @@ const EditIssueModal = () => {
                         required
                         value={formData.title}
                         onChange={(e) => updateFormData({ title: e.target.value })}
-                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                     />
                 </div>
                 <div className="space-y-2">
@@ -47,7 +47,7 @@ const EditIssueModal = () => {
                         type="url"
                         value={formData.issueUrl}
                         readOnly
-                        className="w-full px-4 py-2 bg-secondary/10 border border-border rounded-xl text-muted-foreground cursor-not-allowed"
+                        className="w-full px-4 py-2 bg-secondary/10 border border-border rounded-sm text-muted-foreground cursor-not-allowed"
                     />
                     <p className="text-[10px] text-muted-foreground italic">GitHub URL cannot be changed after creation.</p>
                 </div>
@@ -57,7 +57,7 @@ const EditIssueModal = () => {
                         <select
                             value={formData.difficulty}
                             onChange={(e) => updateFormData({ difficulty: e.target.value })}
-                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none"
+                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none"
                         >
                             <option value="easy">Easy</option>
                             <option value="medium">Medium</option>
@@ -70,7 +70,7 @@ const EditIssueModal = () => {
                             type="number"
                             value={formData.successPoints}
                             onChange={(e) => updateFormData({ successPoints: parseInt(e.target.value) })}
-                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground"
+                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground"
                         />
                     </div>
                 </div>
@@ -80,7 +80,7 @@ const EditIssueModal = () => {
                         type="number"
                         value={formData.maxAssignees}
                         onChange={(e) => updateFormData({ maxAssignees: parseInt(e.target.value) })}
-                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground"
+                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground"
                     />
                 </div>
                 <div className="flex justify-end gap-3 pt-4 border-t border-border">

@@ -8,7 +8,7 @@ export default function ElectricTestPage() {
             <ElectricCard className="w-96 h-64 bg-slate-900 border-none">
                 <div className="p-6 h-full flex flex-col justify-center items-center text-center">
                     <h1 className="text-3xl font-bold text-white mb-2">Electric Card</h1>
-                    <p className="text-cyan-400">Shocking your users, the right way.</p>
+                    <p className="text-red-400">Shocking your users, the right way.</p>
                 </div>
             </ElectricCard>
         </div>

@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Outfit, Syne, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import ClientProviders from "../components/ClientProviders";
 import "./globals.css";
 
-// Primary font - Modern, clean variable font
-const outfit = Outfit({
+// Primary font - Modern geometric tech font
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-// Display font - Bold, expressive for headings
-const syne = Syne({
+// Display font - Bold headings using Space Grotesk
+const spaceGroteskDisplay = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: "#0a0505",
 };
 
 export default function RootLayout({
@@ -80,7 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${outfit.variable} ${syne.variable} ${ibmPlexMono.variable} font-sans antialiased bg-black text-white`}>
+      <body className={`${spaceGrotesk.variable} ${spaceGroteskDisplay.variable} ${ibmPlexMono.variable} font-sans antialiased bg-black text-white`}>
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>

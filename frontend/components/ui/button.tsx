@@ -4,20 +4,20 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-cyan-500 text-black hover:bg-cyan-400 active:scale-[0.98]',
+        default: 'bg-red-600 text-white hover:bg-red-500 active:scale-[0.98]',
         destructive:
           'bg-red-600 text-white hover:bg-red-500 active:scale-[0.98]',
         outline:
           'border border-neutral-700 bg-neutral-900 text-white hover:bg-neutral-800 hover:border-neutral-600',
         secondary: 'bg-neutral-800 text-white hover:bg-neutral-700',
         ghost: 'text-neutral-400 hover:text-white hover:bg-neutral-800',
-        link: 'text-cyan-400 underline-offset-4 hover:underline',
+        link: 'text-red-400 underline-offset-4 hover:underline',
         premium:
-          'bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 active:scale-[0.98]',
+          'bg-red-600 text-white hover:bg-red-500 active:scale-[0.98]',
       },
       size: {
         default: 'h-11 px-6 py-2.5',

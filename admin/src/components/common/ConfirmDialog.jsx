@@ -29,9 +29,9 @@ const ConfirmDialog = ({
       buttonClass: "bg-yellow-500 hover:bg-yellow-600 text-white",
     },
     info: {
-      icon: <AlertTriangle className="h-6 w-6 text-blue-500" />,
-      iconBg: "bg-blue-500/10",
-      buttonClass: "bg-blue-500 hover:bg-blue-600 text-white",
+      icon: <AlertTriangle className="h-6 w-6 text-orange-500" />,
+      iconBg: "bg-orange-500/10",
+      buttonClass: "bg-orange-500 hover:bg-orange-600 text-white",
     },
   };
 

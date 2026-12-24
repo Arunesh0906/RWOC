@@ -252,7 +252,7 @@ const Admins = () => {
       sortable: true,
       render: (value, admin) => (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
             <span className="text-sm font-semibold text-[rgb(var(--accent-rgb))]">
               {value?.charAt(0).toUpperCase() || "A"}
             </span>
@@ -312,14 +312,14 @@ const Admins = () => {
                 e.stopPropagation();
                 setOpenDropdown(openDropdown === admin._id ? null : admin._id);
               }}
-              className="p-1.5 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
               disabled={!canModify}
             >
               <MoreVertical className="h-4 w-4" />
             </button>
 
             {openDropdown === admin._id && canModify && (
-              <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+              <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-sm shadow-xl z-50 overflow-hidden">
                 <button
                   onClick={() => handleOpenEdit(admin)}
                   className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
@@ -368,7 +368,7 @@ const Admins = () => {
           <LoadingSkeleton className="h-8 w-48" />
           <LoadingSkeleton className="h-10 w-32" />
         </div>
-        <LoadingSkeleton className="h-96 rounded-xl" />
+        <LoadingSkeleton className="h-96 rounded-sm" />
       </div>
     );
   }
@@ -391,10 +391,10 @@ const Admins = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-              <UserCog className="h-5 w-5 text-blue-400" />
+            <div className="w-10 h-10 rounded-sm bg-orange-500/20 flex items-center justify-center">
+              <UserCog className="h-5 w-5 text-orange-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">
@@ -404,10 +404,10 @@ const Admins = () => {
             </div>
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
-              <Shield className="h-5 w-5 text-purple-400" />
+            <div className="w-10 h-10 rounded-sm bg-rose-500/20 flex items-center justify-center">
+              <Shield className="h-5 w-5 text-rose-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">
@@ -417,9 +417,9 @@ const Admins = () => {
             </div>
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
+        <div className="bg-card border border-border rounded-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-sm bg-green-500/20 flex items-center justify-center">
               <CheckCircle className="h-5 w-5 text-green-400" />
             </div>
             <div>
@@ -441,13 +441,13 @@ const Admins = () => {
             placeholder="Search admins..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+            className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
           />
         </div>
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+          className="px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
         >
           <option value="all">All Roles</option>
           <option value="super_admin">Super Admin</option>
@@ -484,7 +484,7 @@ const Admins = () => {
               onChange={handleInputChange}
               placeholder="John Doe"
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -499,7 +499,7 @@ const Admins = () => {
               onChange={handleInputChange}
               placeholder="admin@example.com"
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -515,7 +515,7 @@ const Admins = () => {
               placeholder="Minimum 8 characters"
               required
               minLength={8}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -527,7 +527,7 @@ const Admins = () => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             >
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
@@ -567,7 +567,7 @@ const Admins = () => {
               value={formData.name}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -581,7 +581,7 @@ const Admins = () => {
               value={formData.email}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -593,7 +593,7 @@ const Admins = () => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             >
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
@@ -623,7 +623,7 @@ const Admins = () => {
         title="Reset Password"
       >
         <form onSubmit={handleResetPassword} className="space-y-4">
-          <div className="p-4 bg-secondary/50 rounded-xl border border-border">
+          <div className="p-4 bg-secondary/50 rounded-sm border border-border">
             <p className="text-sm text-muted-foreground">
               Reset password for{" "}
               <span className="font-medium text-foreground">
@@ -644,7 +644,7 @@ const Admins = () => {
               placeholder="Minimum 8 characters"
               required
               minLength={8}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -659,7 +659,7 @@ const Admins = () => {
               onChange={handleResetPasswordChange}
               placeholder="Confirm new password"
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 

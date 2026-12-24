@@ -37,7 +37,7 @@ export const BackgroundGradient = ({
                     backgroundSize: animate ? "400% 400%" : undefined,
                 }}
                 className={cn(
-                    "absolute inset-0 rounded-3xl z-[1] opacity-60 group-hover:opacity-100 transition duration-500 will-change-transform",
+                    "absolute inset-0 rounded-md z-[1] opacity-60 group-hover:opacity-100 transition duration-500 will-change-transform",
                     "bg-[radial-gradient(circle_farthest-side_at_0_100%,rgba(100,116,139,0.5),transparent),radial-gradient(circle_farthest-side_at_100%_0,rgba(148,163,184,0.4),transparent),radial-gradient(circle_farthest-side_at_100%_100%,rgba(100,116,139,0.4),transparent),radial-gradient(circle_farthest-side_at_0_0,rgba(148,163,184,0.5),transparent)]"
                 )}
             />

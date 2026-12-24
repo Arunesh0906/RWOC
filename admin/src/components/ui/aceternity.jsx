@@ -91,7 +91,7 @@ export const SpotlightCard = React.forwardRef(({ className = '', children, ...pr
         >
             {/* Spotlight */}
             <div
-                className="pointer-events-none absolute inset-0 transition-opacity duration-500 rounded-[24px]"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-500 rounded-sm"
                 style={{
                     opacity: isHovered ? 1 : 0,
                     background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(var(--accent-rgb), 0.1), transparent 40%)`,

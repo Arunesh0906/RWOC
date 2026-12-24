@@ -127,7 +127,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Content Area */}
-        <div className="bg-card rounded-lg border border-border shadow-sm">
+        <div className="bg-card rounded-sm border border-border shadow-sm">
           {/* Quiz 1 Content */}
           {activeTab === "quiz1" && view === "list" && (
             <div className="p-6">

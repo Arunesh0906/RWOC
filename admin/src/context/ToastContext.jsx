@@ -90,7 +90,7 @@ const Toast = ({ message, type, onClose }) => {
     success: "bg-green-500/90",
     error: "bg-red-500/90",
     warning: "bg-yellow-500/90",
-    info: "bg-blue-500/90",
+    info: "bg-orange-500/90",
   };
 
   const icons = {
@@ -158,13 +158,13 @@ const Toast = ({ message, type, onClose }) => {
 
   return (
     <div
-      className={`${bgColors[type]} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 min-w-[300px] max-w-[400px] animate-in slide-in-from-right-5`}
+      className={`${bgColors[type]} text-white px-4 py-3 rounded-sm shadow-lg flex items-center gap-3 min-w-[300px] max-w-[400px] animate-in slide-in-from-right-5`}
     >
       {icons[type]}
       <p className="flex-1 text-sm font-medium">{message}</p>
       <button
         onClick={onClose}
-        className="p-1 hover:bg-white/20 rounded-lg transition-colors"
+        className="p-1 hover:bg-white/20 rounded-sm transition-colors"
       >
         <svg
           className="w-4 h-4"

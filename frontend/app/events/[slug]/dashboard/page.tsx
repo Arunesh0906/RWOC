@@ -111,7 +111,7 @@ export default function DashboardPage({ params }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-400" />
       </div>
     );
   }
@@ -153,7 +153,7 @@ export default function DashboardPage({ params }) {
     <div className="min-h-screen py-8 px-4">
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-neutral-950 to-black" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 container max-w-5xl mx-auto space-y-8">
@@ -166,7 +166,7 @@ export default function DashboardPage({ params }) {
           <div>
             <Link
               href={`/events/${slug}`}
-              className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-sm mb-2"
+              className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 text-sm mb-2"
             >
               ← Back to {event?.title || "Event"}
             </Link>
@@ -187,11 +187,11 @@ export default function DashboardPage({ params }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
+          <Card className="border-red-500/20 bg-gradient-to-r from-red-500/5 to-rose-500/5">
             <CardContent className="p-6">
               <div className="flex flex-col md:flex-row md:items-center gap-6">
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/20">
-                  <Users className="w-8 h-8 text-cyan-400" />
+                <div className="p-4 rounded-md bg-gradient-to-br from-red-500/20 to-rose-500/10 border border-red-500/20">
+                  <Users className="w-8 h-8 text-red-400" />
                 </div>
                 <div className="flex-1">
                   <h2 className="text-xl font-bold text-white mb-1">
@@ -207,19 +207,19 @@ export default function DashboardPage({ params }) {
                   )}
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  <div className="text-center p-3 rounded-xl bg-white/5">
+                  <div className="text-center p-3 rounded-sm bg-white/5">
                     <p className="text-2xl font-bold text-white">
                       {dashboardData?.points?.totalPoints || 0}
                     </p>
                     <p className="text-xs text-neutral-500">Points</p>
                   </div>
-                  <div className="text-center p-3 rounded-xl bg-white/5">
+                  <div className="text-center p-3 rounded-sm bg-white/5">
                     <p className="text-2xl font-bold text-white">
                       {dashboardData?.rank || "-"}
                     </p>
                     <p className="text-xs text-neutral-500">Rank</p>
                   </div>
-                  <div className="text-center p-3 rounded-xl bg-white/5">
+                  <div className="text-center p-3 rounded-sm bg-white/5">
                     <p className="text-2xl font-bold text-white">
                       {teamCurrentRound}
                     </p>
@@ -237,10 +237,9 @@ export default function DashboardPage({ params }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
         >
-          <Card className="border-cyan-500/20 bg-neutral-900/50 backdrop-blur-sm">
+          <Card className="border-red-500/20 bg-neutral-900/50 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg flex items-center gap-2 text-white font-bold">
-                <Zap className="w-5 h-5 text-cyan-400" />
+              <CardTitle className="text-lg text-white font-bold">
                 Tournament Progression
               </CardTitle>
             </CardHeader>
@@ -283,12 +282,12 @@ export default function DashboardPage({ params }) {
                     icon = "✕";
                   } else if (isActive || isEligible) {
                     statusColor = isActive
-                      ? "text-cyan-400"
-                      : "text-cyan-400/70";
-                    bgColor = isActive ? "bg-cyan-500/20" : "bg-cyan-500/5";
+                      ? "text-red-400"
+                      : "text-red-400/70";
+                    bgColor = isActive ? "bg-red-500/20" : "bg-red-500/5";
                     borderColor = isActive
-                      ? "border-cyan-500/50"
-                      : "border-cyan-500/20";
+                      ? "border-red-500/50"
+                      : "border-red-500/20";
                     statusText = isActive
                       ? "Current"
                       : statusDoc?.status === "completed"
@@ -319,7 +318,7 @@ export default function DashboardPage({ params }) {
                           {statusText}
                         </p>
                         {statusDoc?.score !== undefined && (
-                          <div className="mt-2 inline-block px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+                          <div className="mt-2 inline-block px-2 py-0.5 rounded-sm bg-white/5 border border-white/10">
                             <p className="text-[10px] font-medium text-neutral-400">
                               Score:{" "}
                               <span className="text-white">
@@ -358,13 +357,13 @@ export default function DashboardPage({ params }) {
                 >
                   <CardContent className="p-4 flex flex-col items-center text-center">
                     <div
-                      className={`p-3 rounded-xl bg-${action.color}-500/10 border border-${action.color}-500/20 mb-3`}
+                      className={`p-3 rounded-sm bg-${action.color}-500/10 border border-${action.color}-500/20 mb-3`}
                     >
                       <action.icon
                         className={`w-6 h-6 text-${action.color}-400`}
                       />
                     </div>
-                    <p className="font-medium text-white group-hover:text-cyan-400 transition-colors">
+                    <p className="font-medium text-white group-hover:text-red-400 transition-colors">
                       {action.title}
                     </p>
                     <p className="text-xs text-neutral-500">
@@ -390,12 +389,9 @@ export default function DashboardPage({ params }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
-            <Card className="border-cyan-500/20 overflow-hidden">
+            <Card className="border-red-500/20 overflow-hidden">
               <CardContent className="p-6">
                 <div className="flex flex-col md:flex-row md:items-center gap-4">
-                  <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                    <Zap className="w-6 h-6 text-cyan-400" />
-                  </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-white">
                       {dashboardData?.roundStatuses?.find(
@@ -447,15 +443,15 @@ export default function DashboardPage({ params }) {
               <CardTitle className="text-lg">Getting Started</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02]">
-                <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-sm font-bold">
+              <div className="flex items-center gap-3 p-3 rounded-sm bg-white/[0.02]">
+                <div className="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center text-red-400 text-sm font-bold">
                   1
                 </div>
                 <p className="text-neutral-300">
                   Take available quizzes to earn points
                 </p>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02]">
+              <div className="flex items-center gap-3 p-3 rounded-sm bg-white/[0.02]">
                 <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 text-sm font-bold">
                   2
                 </div>
@@ -463,7 +459,7 @@ export default function DashboardPage({ params }) {
                   Request issues and submit PRs to earn more points
                 </p>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02]">
+              <div className="flex items-center gap-3 p-3 rounded-sm bg-white/[0.02]">
                 <div className="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-bold">
                   3
                 </div>

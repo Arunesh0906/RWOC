@@ -322,7 +322,7 @@ const Admin = () => {
           <Button
             variant="ghost"
             onClick={() => setView("quiz1-list")}
-            className="hover:bg-secondary rounded-xl"
+            className="hover:bg-secondary rounded-sm"
           >
             Cancel
           </Button>
@@ -371,7 +371,7 @@ const Admin = () => {
               <SpotlightCard key={qIndex} className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-sm font-bold text-[rgb(var(--accent-rgb))]">
+                    <span className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-sm font-bold text-[rgb(var(--accent-rgb))]">
                       {qIndex + 1}
                     </span>
                     <span className="font-semibold">Question {qIndex + 1}</span>
@@ -381,7 +381,7 @@ const Admin = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => removeQuestion(qIndex)}
-                    className="hover:bg-destructive/10 text-destructive rounded-xl"
+                    className="hover:bg-destructive/10 text-destructive rounded-sm"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -414,7 +414,7 @@ const Admin = () => {
                       onChange={(e) =>
                         handleQuestionImageUpload(qIndex, e.target.files[0])
                       }
-                      className="file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-secondary file:text-foreground"
+                      className="file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-secondary file:text-foreground"
                     />
                     {q.questionImage && (
                       <p className="text-xs text-green-500 flex items-center gap-1">
@@ -427,7 +427,7 @@ const Admin = () => {
                     {q.options.map((opt, oIndex) => (
                       <div
                         key={oIndex}
-                        className="space-y-3 p-4 rounded-xl bg-secondary/30 border border-border hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors"
+                        className="space-y-3 p-4 rounded-sm bg-secondary/30 border border-border hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors"
                       >
                         <div className="flex justify-between items-center">
                           <label className="text-xs font-medium text-muted-foreground">
@@ -483,7 +483,7 @@ const Admin = () => {
             type="button"
             variant="outline"
             onClick={addQuestion}
-            className="w-full h-14 border-dashed border-2 border-border hover:border-[rgba(var(--accent-rgb),0.4)] hover:bg-secondary/30 text-muted-foreground text-base rounded-xl"
+            className="w-full h-14 border-dashed border-2 border-border hover:border-[rgba(var(--accent-rgb),0.4)] hover:bg-secondary/30 text-muted-foreground text-base rounded-sm"
           >
             <Plus className="h-5 w-5 mr-2" /> Add New Question
           </Button>
@@ -567,7 +567,7 @@ const Admin = () => {
                     {result.teamId?.collegeName || "-"}
                   </td>
                   <td>
-                    <span className="px-3 py-1 rounded-full bg-green-500/10 text-green-500 font-semibold text-sm">
+                    <span className="px-3 py-1 rounded-sm bg-green-500/10 text-green-500 font-semibold text-sm">
                       {result.score}
                     </span>
                   </td>
@@ -662,7 +662,7 @@ const Admin = () => {
                     {team.teamLeader?.phoneNumber || team.teamLeader?.phone}
                   </td>
                   <td>
-                    <span className="px-3 py-1 rounded-full bg-[rgba(var(--accent-rgb),0.1)] text-[rgb(var(--accent-rgb))] font-medium text-sm">
+                    <span className="px-3 py-1 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] text-[rgb(var(--accent-rgb))] font-medium text-sm">
                       {team.members?.length || 0}
                     </span>
                   </td>
@@ -777,7 +777,7 @@ const Admin = () => {
                       variant="ghost"
                       size="sm"
                       onClick={() => handleViewResults(quiz._id)}
-                      className="hover:bg-secondary rounded-xl"
+                      className="hover:bg-secondary rounded-sm"
                     >
                       <BarChart className="h-4 w-4 mr-2" /> Results
                     </Button>
@@ -785,7 +785,7 @@ const Admin = () => {
                       variant="ghost"
                       size="sm"
                       onClick={() => handleDeleteQuiz(quiz._id)}
-                      className="hover:bg-destructive/10 text-destructive rounded-xl"
+                      className="hover:bg-destructive/10 text-destructive rounded-sm"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -834,7 +834,7 @@ const Admin = () => {
           <p className="text-muted-foreground mt-3 text-lg">
             Manage your quizzes and participants
           </p>
-          <div className="flex items-center justify-center gap-3 mt-6 px-5 py-3 mt-8 bg-secondary/30 rounded-2xl border border-border inline-flex">
+          <div className="flex items-center justify-center gap-3 mt-6 px-5 py-3 mt-8 bg-secondary/30 rounded-md border border-border inline-flex">
             <Clock className="h-5 w-5 text-muted-foreground" />
             <span className="text-sm text-muted-foreground">
               {new Date().toLocaleDateString("en-US", {
@@ -852,7 +852,7 @@ const Admin = () => {
         {/* Live Quiz Card */}
         <BackgroundGradient containerClassName="h-full">
           <div
-            className="bg-card rounded-3xl p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
+            className="bg-card rounded-md p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
             onClick={() => setView("quiz2")}
           >
             <div className="flex flex-col h-full">
@@ -889,7 +889,7 @@ const Admin = () => {
         {/* Issue Management Card (Round 2) */}
         <BackgroundGradient containerClassName="h-full">
           <div
-            className="bg-card rounded-3xl p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
+            className="bg-card rounded-md p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
             onClick={() => setView("issues")}
           >
             <div className="flex flex-col h-full">
@@ -925,7 +925,7 @@ const Admin = () => {
         {/* Static Quiz Card */}
         <BackgroundGradient containerClassName="h-full">
           <div
-            className="bg-card rounded-3xl p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
+            className="bg-card rounded-md p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
             onClick={() => setView("quiz1-list")}
           >
             <div className="flex flex-col h-full">
@@ -962,7 +962,7 @@ const Admin = () => {
         {/* Teams Card */}
         <BackgroundGradient containerClassName="h-full">
           <div
-            className="bg-card rounded-3xl p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
+            className="bg-card rounded-md p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors"
             onClick={fetchTeams}
           >
             <div className="flex flex-col h-full">

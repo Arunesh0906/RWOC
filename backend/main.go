@@ -32,6 +32,11 @@ func main() {
 
 	if err := config.ConnectDB(); err != nil {
 		slog.Error("DB connection failed", "error", err)
+		os.Exit(1)
+	}
+	if config.MongoDB == nil {
+		slog.Error("MongoDB is not configured (set MONGO_URI in .env)")
+		os.Exit(1)
 	}
 
 	if err := config.ConnectRedis(); err != nil {

@@ -37,7 +37,7 @@ const PRReviewModal = () => {
             size="lg"
         >
             <form onSubmit={onReviewPR} className="space-y-4">
-                <div className="p-4 bg-secondary/50 rounded-xl border border-border">
+                <div className="p-4 bg-secondary/50 rounded-sm border border-border">
                     <p className="font-medium text-foreground">
                         {selectedIssue?.title}
                     </p>
@@ -58,7 +58,7 @@ const PRReviewModal = () => {
                             Select a Submission to Review
                         </label>
                         {(selectedIssue?.assignedTeams?.filter(t => ["submitted", "approved", "rejected"].includes(t.status)) || []).length === 0 ? (
-                            <div className="p-8 text-center bg-secondary/30 rounded-xl border border-dashed border-border">
+                            <div className="p-8 text-center bg-secondary/30 rounded-sm border border-dashed border-border">
                                 <Clock className="h-10 w-10 mx-auto text-muted-foreground opacity-50 mb-2" />
                                 <p className="text-muted-foreground">No submissions found for this issue</p>
                             </div>
@@ -82,7 +82,7 @@ const PRReviewModal = () => {
                                                 }
                                             }}
                                             disabled={team.status !== "submitted"}
-                                            className={`w-full flex items-center justify-between p-4 bg-card border border-border rounded-xl transition-all group ${team.status === "submitted"
+                                            className={`w-full flex items-center justify-between p-4 bg-card border border-border rounded-sm transition-all group ${team.status === "submitted"
                                                 ? "hover:border-[rgb(var(--accent-rgb))] hover:bg-[rgba(var(--accent-rgb),0.05)] cursor-pointer"
                                                 : "opacity-80 cursor-default"
                                                 }`}
@@ -132,7 +132,7 @@ const PRReviewModal = () => {
                             <p className="text-xl font-bold text-foreground">{prReviewData.teamName}</p>
                         </div>
 
-                        <div className="p-4 bg-[rgba(var(--accent-rgb),0.05)] rounded-xl border border-[rgba(var(--accent-rgb),0.2)]">
+                        <div className="p-4 bg-[rgba(var(--accent-rgb),0.05)] rounded-sm border border-[rgba(var(--accent-rgb),0.2)]">
                             <div className="flex justify-between items-start">
                                 <div>
                                     <p className="text-xs font-medium text-muted-foreground mb-1">Pull Request URL</p>
@@ -160,7 +160,7 @@ const PRReviewModal = () => {
                                 <select
                                     value={prReviewData.status}
                                     onChange={(e) => setPRReviewData({ status: e.target.value })}
-                                    className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                                    className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                                 >
                                     <option value="pending">Choose status...</option>
                                     <option value="approved">Approve & Award Points</option>
@@ -175,7 +175,7 @@ const PRReviewModal = () => {
                                     type="number"
                                     value={prReviewData.points}
                                     onChange={(e) => setPRReviewData({ points: parseInt(e.target.value) })}
-                                    className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                                    className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                                 />
                                 <p className="text-[10px] text-muted-foreground">
                                     Recommended: {selectedIssue?.successPoints || 1} pts
@@ -192,12 +192,12 @@ const PRReviewModal = () => {
                                 onChange={(e) => setPRReviewData({ feedback: e.target.value })}
                                 placeholder="Well done! The code looks clean and matches requirements."
                                 rows={3}
-                                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
+                                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
                             />
                         </div>
 
                         {prReviewData.status === "rejected" && (
-                            <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg flex gap-3">
+                            <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-sm flex gap-3">
                                 <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />
                                 <p className="text-xs text-red-400 leading-relaxed">
                                     Rejecting this submission will notify the team and allow others to work on this issue.

@@ -250,7 +250,7 @@ export default function RegisterPage({ params }) {
   if (eventLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-400" />
       </div>
     );
   }
@@ -274,7 +274,7 @@ export default function RegisterPage({ params }) {
       <div className="relative min-h-screen flex items-center justify-center py-12 px-4">
         <div className="fixed inset-0 pointer-events-none">
           <div className="absolute inset-0 bg-gradient-to-b from-black via-neutral-950 to-black" />
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl" />
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[400px] bg-red-500/10 rounded-full blur-3xl" />
         </div>
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -283,7 +283,7 @@ export default function RegisterPage({ params }) {
         >
           <Card className="border-white/[0.08]">
             <CardHeader className="text-center border-b border-white/5 pb-6">
-              <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
+              <div className="mx-auto mb-4 w-14 h-14 rounded-md bg-green-500/10 border border-green-500/20 flex items-center justify-center">
                 <CheckCircle className="w-8 h-8 text-green-400" />
               </div>
               <CardTitle className="text-2xl text-white">Registration Successful!</CardTitle>
@@ -292,8 +292,8 @@ export default function RegisterPage({ params }) {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 space-y-5">
-              <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-center space-y-2">
-                <p className="text-xs uppercase tracking-wider text-cyan-300/80 font-medium">
+              <div className="p-4 rounded-sm bg-red-500/10 border border-red-500/25 text-center space-y-2">
+                <p className="text-xs uppercase tracking-wider text-red-300/80 font-medium">
                   Your Team ID
                 </p>
                 <div className="flex items-center justify-center gap-3">
@@ -307,7 +307,7 @@ export default function RegisterPage({ params }) {
                       setCopied(true);
                       setTimeout(() => setCopied(false), 2000);
                     }}
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-cyan-300 transition"
+                    className="p-2 rounded-sm bg-white/5 hover:bg-white/10 text-red-300 transition"
                     title="Copy Team ID"
                   >
                     {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
@@ -346,28 +346,25 @@ export default function RegisterPage({ params }) {
     <div className="relative min-h-screen py-12 px-4">
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-neutral-950 to-black" />
-        <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-red-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 container max-w-3xl mx-auto space-y-8">
         {/* Event Info */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
-          <Link
-            href={`/events/${slug}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] mb-4 hover:bg-white/[0.05] transition"
-          >
-            <span className="text-sm text-white/80">{event.title}</span>
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            Register Your{' '}
-            <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Team
-            </span>
-          </h1>
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="text-center"
+  >
+    <Link
+      href={`/events/${slug}`}
+      className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-white/[0.03] border border-white/[0.08] mb-4 hover:bg-white/[0.05] transition"
+    >
+      <span className="text-sm text-white/80">{event.title}</span>
+    </Link>
+    <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+      Register Your <span className="text-red-500">Team</span>
+    </h1>
           <p className="text-neutral-400">
             Complete registration to participate in this event
           </p>
@@ -390,9 +387,9 @@ export default function RegisterPage({ params }) {
                 >
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all ${step > s.number
-                      ? 'bg-cyan-500 text-white'
+                      ? 'bg-red-600 text-white'
                       : step === s.number
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/20'
+                        ? 'bg-red-600 text-white'
                         : 'bg-white/5 text-neutral-500 border border-white/10'
                       }`}
                   >
@@ -406,7 +403,7 @@ export default function RegisterPage({ params }) {
                 </button>
                 {i < steps.length - 1 && (
                   <div
-                    className={`w-12 h-0.5 mx-4 rounded-full ${step > s.number ? 'bg-cyan-500' : 'bg-white/10'}`}
+                    className={`w-12 h-0.5 mx-4 rounded-full ${step > s.number ? 'bg-red-500' : 'bg-white/10'}`}
                   />
                 )}
               </div>
@@ -471,8 +468,8 @@ export default function RegisterPage({ params }) {
                           />
                         </div>
                       </div>
-                      <div className="p-4 rounded-lg bg-cyan-500/5 border border-cyan-500/20">
-                        <p className="text-sm text-cyan-400">
+                      <div className="p-4 rounded-sm bg-red-500/5 border border-red-500/20">
+                        <p className="text-sm text-red-400">
                           <strong>Note:</strong> In the next step, the team
                           leader will create a strong password. Your unique
                           Team ID will be displayed right after registration.
@@ -613,7 +610,7 @@ export default function RegisterPage({ params }) {
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-lg bg-white/[0.02] border border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                      <div className="p-3 rounded-sm bg-white/[0.02] border border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                         {[
                           { ok: passwordRules.minLength, label: '8+ characters' },
                           { ok: passwordRules.hasUpper, label: 'Uppercase (A-Z)' },
@@ -641,10 +638,10 @@ export default function RegisterPage({ params }) {
                             type="file"
                             accept="image/*"
                             onChange={handleLeaderPhotoChange}
-                            className="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-500/10 file:text-cyan-400 hover:file:bg-cyan-500/20"
+                            className="file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-semibold file:bg-red-500/10 file:text-red-400 hover:file:bg-red-500/20"
                           />
                           {leaderPhotoPreview && (
-                            <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-500/20">
+                            <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-red-500/20">
                               <img
                                 src={leaderPhotoPreview}
                                 alt="Preview"
@@ -704,7 +701,7 @@ export default function RegisterPage({ params }) {
                       {formData.members.map((member, index) => (
                         <div
                           key={index}
-                          className="relative p-4 rounded-xl bg-white/[0.02] border border-white/5"
+                          className="relative p-4 rounded-sm bg-white/[0.02] border border-white/5"
                         >
                           <button
                             type="button"
@@ -713,7 +710,7 @@ export default function RegisterPage({ params }) {
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
-                          <p className="text-sm font-medium text-cyan-400 mb-3">
+                          <p className="text-sm font-medium text-red-400 mb-3">
                             Member {index + 1}
                           </p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
@@ -758,10 +755,10 @@ export default function RegisterPage({ params }) {
                                 onChange={e =>
                                   handleMemberPhotoChange(index, e)
                                 }
-                                className="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-500/10 file:text-cyan-400 hover:file:bg-cyan-500/20"
+                                className="file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-semibold file:bg-red-500/10 file:text-red-400 hover:file:bg-red-500/20"
                               />
                               {memberPhotoPreviews[index] && (
-                                <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-cyan-500/20">
+                                <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-red-500/20">
                                   <img
                                     src={memberPhotoPreviews[index]}
                                     alt="Preview"
@@ -785,7 +782,7 @@ export default function RegisterPage({ params }) {
                       )}
 
                       {error && (
-                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+                        <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                           {error}
                         </div>
                       )}
@@ -827,7 +824,7 @@ export default function RegisterPage({ params }) {
           Already have a team?{' '}
           <Link
             href={`/events/${slug}/login`}
-            className="text-cyan-400 hover:underline"
+            className="text-red-400 hover:underline"
           >
             Login here
           </Link>

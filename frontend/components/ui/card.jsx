@@ -3,18 +3,18 @@ import { cn } from "../../lib/utils"
 
 const Card = React.forwardRef(({ className, variant = "default", ...props }, ref) => {
   const variants = {
-    default: "bg-gradient-to-b from-white/[0.03] to-transparent border-white/[0.06] shadow-xl shadow-black/20",
-    elevated: "bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent border-white/[0.08] shadow-2xl shadow-black/30 hover:shadow-cyan-500/5",
+    default: "bg-[#111113] border-white/10",
+    elevated: "bg-[#141416] border-white/10 hover:border-red-500/40",
     glass: "glass-card",
-    glow: "bg-gradient-to-b from-white/[0.03] to-transparent border-cyan-500/20 shadow-xl shadow-cyan-500/5 hover:shadow-cyan-500/10 hover:border-cyan-500/30",
-    outline: "bg-transparent border-white/10 hover:border-white/20",
+    glow: "bg-[#111113] border-red-500/30 hover:border-red-500/50",
+    outline: "bg-transparent border-white/10 hover:border-white/25",
   }
 
   return (
     <div
       ref={ref}
       className={cn(
-        "rounded-2xl border backdrop-blur-sm transition-all duration-300",
+        "rounded-md border backdrop-blur-sm transition-all duration-300",
         variants[variant],
         className
       )}
@@ -68,8 +68,8 @@ CardFooter.displayName = "CardFooter"
 // Premium Card with animated border
 const CardPremium = React.forwardRef(({ className, glowColor = "cyan", children, ...props }, ref) => {
   const glowColors = {
-    cyan: "from-cyan-500/30 via-blue-500/20 to-transparent",
-    purple: "from-purple-500/30 via-pink-500/20 to-transparent",
+    cyan: "from-red-500/30 via-rose-500/20 to-transparent",
+    purple: "from-orange-500/30 via-pink-500/20 to-transparent",
     gold: "from-amber-500/30 via-orange-500/20 to-transparent",
   }
 
@@ -77,24 +77,12 @@ const CardPremium = React.forwardRef(({ className, glowColor = "cyan", children,
     <div
       ref={ref}
       className={cn(
-        "relative group rounded-2xl p-[1px] transition-all duration-500",
+        "rounded-sm border border-white/10 bg-[#111113] transition-colors duration-200 hover:border-red-500/40 overflow-hidden",
         className
       )}
       {...props}
     >
-      {/* Animated gradient border */}
-      <div className={cn(
-        "absolute inset-0 rounded-2xl bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500",
-        glowColors[glowColor]
-      )} />
-
-      {/* Glow effect */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      {/* Card content */}
-      <div className="relative rounded-2xl bg-gradient-to-b from-neutral-900/95 to-neutral-950/95 border border-white/[0.05] backdrop-blur-xl overflow-hidden">
-        {children}
-      </div>
+      {children}
     </div>
   )
 })
@@ -118,8 +106,8 @@ const CardStats = React.forwardRef(({ className, icon: Icon, label, value, trend
           )}
         </div>
         {Icon && (
-          <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/10">
-            <Icon className="h-5 w-5 text-cyan-400" />
+          <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/20">
+            <Icon className="h-5 w-5 text-red-500" />
           </div>
         )}
       </div>

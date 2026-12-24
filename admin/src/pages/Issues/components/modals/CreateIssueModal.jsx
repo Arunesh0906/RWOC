@@ -38,7 +38,7 @@ const CreateIssueModal = () => {
                         value={formData.title}
                         onChange={(e) => updateFormData({ title: e.target.value })}
                         placeholder="e.g., Fix Navigation Bug"
-                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                     />
                 </div>
                 <div className="space-y-2">
@@ -48,7 +48,7 @@ const CreateIssueModal = () => {
                         value={formData.issueUrl}
                         onChange={(e) => updateFormData({ issueUrl: e.target.value })}
                         placeholder="https://github.com/..."
-                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                        className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
                     />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -57,7 +57,7 @@ const CreateIssueModal = () => {
                         <select
                             value={formData.difficulty}
                             onChange={(e) => updateFormData({ difficulty: e.target.value })}
-                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none"
+                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none"
                         >
                             <option value="easy">Easy</option>
                             <option value="medium">Medium</option>
@@ -70,7 +70,7 @@ const CreateIssueModal = () => {
                             type="number"
                             value={formData.successPoints}
                             onChange={(e) => updateFormData({ successPoints: parseInt(e.target.value) })}
-                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-xl text-foreground"
+                            className="w-full px-4 py-2 bg-secondary/50 border border-border rounded-sm text-foreground"
                         />
                     </div>
                 </div>

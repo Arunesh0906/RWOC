@@ -35,7 +35,7 @@ const statusConfig = {
     color: 'bg-green-600',
     icon: Users,
   },
-  ongoing: { label: 'Ongoing', color: 'bg-cyan-600', icon: Trophy },
+  ongoing: { label: 'Ongoing', color: 'bg-red-600', icon: Trophy },
   completed: { label: 'Completed', color: 'bg-purple-600', icon: CheckCircle },
 };
 
@@ -70,7 +70,15 @@ export default function EventsPage() {
           response.data?.data ?? response.data?.events ?? response.data ?? [];
         setEvents(Array.isArray(eventList) ? eventList : []);
       } catch (error) {
-        console.error('Failed to fetch events:', error);
+        const status = error?.response?.status;
+        if (!error?.response || status >= 500) {
+          console.warn(
+            `Events API unavailable${status ? ` (HTTP ${status})` : ''} — backend may be offline.`
+          );
+        } else {
+          console.error('Failed to fetch events:', error);
+        }
+        setEvents([]);
       } finally {
         setLoading(false);
       }
@@ -121,9 +129,9 @@ export default function EventsPage() {
               <button
                 key={f.value}
                 onClick={() => setFilter(f.value)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${filter === f.value
-                  ? 'bg-cyan-600 text-white'
-                  : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 hover:border-cyan-600 dark:hover:border-cyan-400'
+                className={`px-4 py-2 rounded-sm text-sm font-medium transition-all ${filter === f.value
+                  ? 'bg-red-600 text-white'
+                  : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 hover:border-red-600 dark:hover:border-red-400'
                   }`}
               >
                 {f.label}
@@ -138,7 +146,7 @@ export default function EventsPage() {
         <div className="container max-w-6xl mx-auto px-4">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-cyan-600" />
+              <Loader2 className="w-8 h-8 animate-spin text-red-600" />
             </div>
           ) : filteredEvents.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -153,9 +161,9 @@ export default function EventsPage() {
 
                 // Priority Logic (Standardized)
                 if (event.status === 'completed' || (eventEnd && now > eventEnd)) {
-                  currentStatus = { label: 'Event Completed', color: 'bg-indigo-600', icon: CheckCircle };
+                  currentStatus = { label: 'Event Completed', color: 'bg-rose-700', icon: CheckCircle };
                 } else if (event.status === 'ongoing' || (eventStart && now >= eventStart && (!eventEnd || now <= eventEnd))) {
-                  currentStatus = { label: 'Ongoing', color: 'bg-cyan-600', icon: Trophy };
+                  currentStatus = { label: 'Ongoing', color: 'bg-red-600', icon: Trophy };
                 } else if (regStart && now >= regStart && regEnd && now <= regEnd) {
                   currentStatus = { label: 'Registration Started', color: 'bg-green-600', icon: Users };
                 } else if (regEnd && now > regEnd && (!eventStart || now < eventStart)) {
@@ -174,7 +182,7 @@ export default function EventsPage() {
                     transition={{ delay: index * 0.05 }}
                   >
                     <Link href={`/events/${event.slug}`}>
-                      <Card className="group h-full hover:border-cyan-600 dark:hover:border-cyan-400 hover:shadow-lg transition-all cursor-pointer">
+                      <Card className="group h-full hover:border-red-600 dark:hover:border-red-400 hover:shadow-lg transition-all cursor-pointer">
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <span
@@ -184,7 +192,7 @@ export default function EventsPage() {
                               {currentStatus.label}
                             </span>
                           </div>
-                          <CardTitle className="text-lg group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-1">
+                          <CardTitle className="text-lg group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors line-clamp-1">
                             {event.title}
                           </CardTitle>
                           <CardDescription className="line-clamp-2">

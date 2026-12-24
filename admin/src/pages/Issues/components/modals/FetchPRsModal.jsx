@@ -25,7 +25,7 @@ const FetchPRsModal = () => {
             size="lg"
         >
             <div className="space-y-4">
-                <div className="flex bg-secondary/30 p-4 rounded-xl border border-border">
+                <div className="flex bg-secondary/30 p-4 rounded-sm border border-border">
                     <div className="flex-1">
                         <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wider font-bold">Issue</p>
                         <p className="font-semibold text-foreground truncate">{selectedIssue?.title}</p>
@@ -48,19 +48,19 @@ const FetchPRsModal = () => {
                     </div>
 
                     {isFetchingPRs ? (
-                        <div className="flex flex-col items-center justify-center p-12 text-center bg-secondary/30 rounded-xl border border-dashed border-border">
+                        <div className="flex flex-col items-center justify-center p-12 text-center bg-secondary/30 rounded-sm border border-dashed border-border">
                             <LoadingSpinner size="lg" className="mb-4" />
                             <p className="text-sm text-muted-foreground">Scanning GitHub for related pull requests...</p>
                         </div>
                     ) : (fetchedPRs || []).length === 0 ? (
-                        <div className="p-8 text-center bg-secondary/30 rounded-xl border border-dashed border-border opacity-60">
+                        <div className="p-8 text-center bg-secondary/30 rounded-sm border border-dashed border-border opacity-60">
                             <Info className="h-10 w-10 mx-auto text-muted-foreground mb-2" />
                             <p className="text-muted-foreground text-sm">No pull requests found linked to this issue</p>
                         </div>
                     ) : (
                         <div className="space-y-2 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                             {(fetchedPRs || []).map((pr, idx) => (
-                                <div key={idx} className="flex items-center justify-between p-4 bg-card border border-border rounded-xl hover:border-[rgb(var(--accent-rgb))] transition-colors group">
+                                <div key={idx} className="flex items-center justify-between p-4 bg-card border border-border rounded-sm hover:border-[rgb(var(--accent-rgb))] transition-colors group">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center">
                                             <GitPullRequest className="h-5 w-5 text-muted-foreground" />
@@ -76,7 +76,7 @@ const FetchPRsModal = () => {
                                         href={pr.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="h-9 w-9 flex items-center justify-center bg-secondary/50 rounded-lg group-hover:bg-[rgba(var(--accent-rgb),0.1)] group-hover:text-[rgb(var(--accent-rgb))] transition-colors border border-border"
+                                        className="h-9 w-9 flex items-center justify-center bg-secondary/50 rounded-sm group-hover:bg-[rgba(var(--accent-rgb),0.1)] group-hover:text-[rgb(var(--accent-rgb))] transition-colors border border-border"
                                     >
                                         <ExternalLink className="h-4 w-4" />
                                     </a>

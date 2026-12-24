@@ -137,7 +137,7 @@ const Layout = ({ children }) => {
         {/* Logo */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-border">
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-9 h-9 rounded-xl bg-secondary/50 border border-border flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+            <div className="w-9 h-9 rounded-sm bg-secondary/50 border border-border flex items-center justify-center transition-all duration-300 group-hover:scale-105">
               <Shield className="h-5 w-5 text-foreground" />
             </div>
             {!isSidebarCollapsed && (
@@ -153,7 +153,7 @@ const Layout = ({ children }) => {
           </Link>
           <button
             onClick={() => setSidebarCollapsed(!isSidebarCollapsed)}
-            className="p-1.5 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+            className="p-1.5 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -164,7 +164,7 @@ const Layout = ({ children }) => {
           <div className="p-3 border-b border-border" ref={eventDropdownRef}>
             <button
               onClick={() => setEventDropdownOpen(!isEventDropdownOpen)}
-              className="w-full px-3 py-2.5 bg-secondary/50 hover:bg-secondary rounded-xl flex items-center justify-between text-sm transition-colors"
+              className="w-full px-3 py-2.5 bg-secondary/50 hover:bg-secondary rounded-sm flex items-center justify-between text-sm transition-colors"
             >
               <div className="flex flex-col items-start">
                 <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -181,7 +181,7 @@ const Layout = ({ children }) => {
 
             {/* Event Dropdown */}
             {isEventDropdownOpen && (
-              <div className="absolute left-3 right-3 mt-1 bg-card border border-border rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
+              <div className="absolute left-3 right-3 mt-1 bg-card border border-border rounded-sm shadow-xl z-50 max-h-64 overflow-y-auto">
                 {events.length === 0 ? (
                   <div className="p-3 text-sm text-muted-foreground text-center">
                     No events available
@@ -238,7 +238,7 @@ const Layout = ({ children }) => {
                 key={item.path}
                 to={isDisabled ? "#" : item.path}
                 onClick={(e) => isDisabled && e.preventDefault()}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${isActive
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium transition-all duration-200 ${isActive
                   ? "bg-[rgba(var(--accent-rgb),0.15)] text-[rgb(var(--accent-rgb))]"
                   : isDisabled
                     ? "text-muted-foreground/40 cursor-not-allowed"
@@ -262,7 +262,7 @@ const Layout = ({ children }) => {
         <header className="header-glass sticky top-0 z-30 w-full h-14 sm:h-16 flex items-center justify-between px-4 sm:px-6">
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-xl hover:bg-secondary/70 transition-colors text-foreground"
+            className="md:hidden p-2 rounded-sm hover:bg-secondary/70 transition-colors text-foreground"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -282,7 +282,7 @@ const Layout = ({ children }) => {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className="rounded-xl hover:bg-secondary/70 relative overflow-hidden"
+              className="rounded-sm hover:bg-secondary/70 relative overflow-hidden"
             >
               <Sun
                 className={`h-4 w-4 transition-all duration-500 ${isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"} absolute`}
@@ -297,9 +297,9 @@ const Layout = ({ children }) => {
               <div className="relative" ref={adminDropdownRef}>
                 <button
                   onClick={() => setAdminDropdownOpen(!isAdminDropdownOpen)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-secondary/70 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 rounded-sm hover:bg-secondary/70 transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[rgba(var(--accent-rgb),0.2)] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-sm bg-[rgba(var(--accent-rgb),0.2)] flex items-center justify-center">
                     <span className="text-sm font-semibold text-[rgb(var(--accent-rgb))]">
                       {admin?.name?.charAt(0).toUpperCase() || "A"}
                     </span>
@@ -319,7 +319,7 @@ const Layout = ({ children }) => {
 
                 {/* Admin Dropdown */}
                 {isAdminDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-44 sm:w-48 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+                  <div className="absolute right-0 mt-2 w-44 sm:w-48 bg-card border border-border rounded-sm shadow-xl z-50 overflow-hidden">
                     <div className="p-3 border-b border-border">
                       <p className="font-medium text-foreground">
                         {admin?.name}
@@ -365,14 +365,14 @@ const Layout = ({ children }) => {
                   className="flex items-center space-x-3"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-secondary/50 border border-border flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-sm bg-secondary/50 border border-border flex items-center justify-center">
                     <Shield className="h-5 w-5 text-foreground" />
                   </div>
                   <span className="logo-text text-base">ResoQuiz</span>
                 </Link>
                 <button
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-2 hover:bg-secondary rounded-lg"
+                  className="p-2 hover:bg-secondary rounded-sm"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -381,7 +381,7 @@ const Layout = ({ children }) => {
               {/* Mobile Event Selector */}
               {isAuthenticated && selectedEvent && (
                 <div className="p-3 border-b border-border">
-                  <div className="px-3 py-2 bg-secondary/50 rounded-xl">
+                  <div className="px-3 py-2 bg-secondary/50 rounded-sm">
                     <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                       Current Event
                     </span>
@@ -420,7 +420,7 @@ const Layout = ({ children }) => {
                           setIsMenuOpen(false);
                         }
                       }}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium transition-all ${isActive
                         ? "bg-[rgba(var(--accent-rgb),0.15)] text-[rgb(var(--accent-rgb))]"
                         : isDisabled
                           ? "text-muted-foreground/40 cursor-not-allowed"
@@ -439,7 +439,7 @@ const Layout = ({ children }) => {
                 <div className="absolute bottom-0 left-0 right-0 p-3 border-t border-border">
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-xl transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-sm transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                     Logout

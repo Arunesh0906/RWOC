@@ -46,7 +46,7 @@ const Issues = () => {
             <IssueFilters />
 
             {/* Main Content: Data Table */}
-            <div className="bg-card/50 rounded-2xl border border-border overflow-hidden shadow-xl backdrop-blur-sm">
+            <div className="bg-card/50 rounded-md border border-border overflow-hidden shadow-xl backdrop-blur-sm">
                 <IssueTable />
             </div>
 

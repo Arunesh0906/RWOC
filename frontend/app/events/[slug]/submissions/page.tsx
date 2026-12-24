@@ -194,7 +194,7 @@ export default function SubmissionsPage({ params }) {
               {roundName} is only available to teams who have
               qualified from previous rounds.
             </p>
-            <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 text-sm text-neutral-500">
+            <div className="p-3 rounded-sm bg-neutral-900 border border-neutral-800 text-sm text-neutral-500">
               Current Status:{' '}
               <span className="text-orange-400 font-bold uppercase tracking-wider">
                 Not Qualified
@@ -235,7 +235,7 @@ export default function SubmissionsPage({ params }) {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/80 border border-neutral-800 mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-neutral-900/80 border border-neutral-800 mb-6">
               <FileText className="w-4 h-4 text-orange-400" />
               <span className="text-sm text-neutral-300">
                 {roundName}
@@ -321,7 +321,7 @@ export default function SubmissionsPage({ params }) {
                           placeholder="Brief description of your submission..."
                           rows={4}
                           disabled={isSubmitted}
-                          className="w-full px-4 py-3 rounded-xl bg-neutral-900/50 border border-neutral-800 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 resize-none"
+                          className="w-full px-4 py-3 rounded-sm bg-neutral-900/50 border border-neutral-800 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 resize-none"
                         />
                       </div>
                     </>
@@ -362,7 +362,7 @@ export default function SubmissionsPage({ params }) {
                           placeholder="Write your documentation here..."
                           rows={12}
                           disabled={isSubmitted}
-                          className="w-full px-4 py-3 rounded-xl bg-neutral-900/50 border border-neutral-800 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 resize-none"
+                          className="w-full px-4 py-3 rounded-sm bg-neutral-900/50 border border-neutral-800 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 resize-none"
                         />
                       </div>
 
@@ -391,7 +391,7 @@ export default function SubmissionsPage({ params }) {
 
                   {/* Score & Feedback (if reviewed) */}
                   {submission?.score !== undefined && (
-                    <div className="p-4 rounded-xl bg-neutral-800/50 border border-neutral-700 space-y-2">
+                    <div className="p-4 rounded-sm bg-neutral-800/50 border border-neutral-700 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-neutral-400">Score</span>
                         <span className="text-2xl font-bold text-white">
@@ -413,12 +413,12 @@ export default function SubmissionsPage({ params }) {
 
                   {/* Error/Success Messages */}
                   {error && (
-                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+                    <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                       {error}
                     </div>
                   )}
                   {success && (
-                    <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
+                    <div className="p-3 rounded-sm bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
                       {success}
                     </div>
                   )}

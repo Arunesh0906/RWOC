@@ -36,7 +36,7 @@ const statusConfig = {
     color: 'bg-green-600',
     icon: Users,
   },
-  ongoing: { label: 'Ongoing', color: 'bg-cyan-600', icon: Trophy },
+  ongoing: { label: 'Ongoing', color: 'bg-red-600', icon: Trophy },
   completed: { label: 'Completed', color: 'bg-purple-600', icon: CheckCircle },
 };
 
@@ -72,7 +72,15 @@ export default function EventDetailPage({ params }) {
         const response = await eventsApi.getBySlug(slug);
         setEvent(response.data?.data || response.data);
       } catch (error) {
-        console.error('Failed to fetch event:', error);
+        const status = error?.response?.status;
+        if (!error?.response || status >= 500) {
+          console.warn(
+            `Event API unavailable${status ? ` (HTTP ${status})` : ''} — backend may be offline.`
+          );
+        } else {
+          console.error('Failed to fetch event:', error);
+        }
+        setEvent(null);
       } finally {
         setLoading(false);
       }
@@ -83,7 +91,7 @@ export default function EventDetailPage({ params }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-neutral-950">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-600" />
       </div>
     );
   }
@@ -115,9 +123,9 @@ export default function EventDetailPage({ params }) {
 
   // Priority Logic (Standardized)
   if (event.status === 'completed' || (eventEnd && now > eventEnd)) {
-    currentStatus = { label: 'Event Completed', color: 'bg-indigo-600', icon: CheckCircle };
+    currentStatus = { label: 'Event Completed', color: 'bg-rose-700', icon: CheckCircle };
   } else if (event.status === 'ongoing' || (eventStart && now >= eventStart && (!eventEnd || now <= eventEnd))) {
-    currentStatus = { label: 'Ongoing', color: 'bg-cyan-600', icon: Trophy };
+    currentStatus = { label: 'Ongoing', color: 'bg-red-600', icon: Trophy };
   } else if (regStart && now >= regStart && regEnd && now <= regEnd) {
     currentStatus = { label: 'Registration Started', color: 'bg-green-600', icon: Users };
   } else if (regEnd && now > regEnd && (!eventStart || now < eventStart)) {
@@ -141,7 +149,7 @@ export default function EventDetailPage({ params }) {
           >
             <Link
               href="/events"
-              className="inline-flex items-center text-sm text-cyan-600 dark:text-cyan-400 hover:underline"
+              className="inline-flex items-center text-sm text-red-600 dark:text-red-400 hover:underline"
             >
               ← Back to Events
             </Link>
@@ -193,7 +201,7 @@ export default function EventDetailPage({ params }) {
                 </>
               ) : (
                 <div className="space-y-4">
-                  <div className="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+                  <div className="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-sm">
                     <p className="text-amber-800 dark:text-amber-300 font-medium flex items-center gap-2">
                       <Clock className="w-5 h-5" />
                       {regStart && now < regStart
@@ -260,8 +268,8 @@ export default function EventDetailPage({ params }) {
                       },
                     ].map((item, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center flex-shrink-0">
-                          <item.icon className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                        <div className="w-10 h-10 rounded-sm bg-red-100 dark:bg-red-950 flex items-center justify-center flex-shrink-0">
+                          <item.icon className="w-5 h-5 text-red-600 dark:text-red-400" />
                         </div>
                         <div>
                           <h4 className="font-semibold text-neutral-900 dark:text-white mb-1">
@@ -285,7 +293,7 @@ export default function EventDetailPage({ params }) {
                 <CardContent className="space-y-4">
                   {event.eventStart && (
                     <div className="flex items-start gap-3">
-                      <Calendar className="w-5 h-5 text-cyan-600 dark:text-cyan-400 mt-0.5" />
+                      <Calendar className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
                       <div>
                         <div className="text-sm font-medium text-neutral-900 dark:text-white">
                           Start Date
@@ -298,7 +306,7 @@ export default function EventDetailPage({ params }) {
                   )}
                   {event.eventEnd && (
                     <div className="flex items-start gap-3">
-                      <Clock className="w-5 h-5 text-cyan-600 dark:text-cyan-400 mt-0.5" />
+                      <Clock className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
                       <div>
                         <div className="text-sm font-medium text-neutral-900 dark:text-white">
                           End Date
@@ -311,7 +319,7 @@ export default function EventDetailPage({ params }) {
                   )}
                   {event.maxTeams && (
                     <div className="flex items-start gap-3">
-                      <Users className="w-5 h-5 text-cyan-600 dark:text-cyan-400 mt-0.5" />
+                      <Users className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
                       <div>
                         <div className="text-sm font-medium text-neutral-900 dark:text-white">
                           Teams
@@ -325,7 +333,7 @@ export default function EventDetailPage({ params }) {
                   )}
                   {event.location && (
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-cyan-600 dark:text-cyan-400 mt-0.5" />
+                      <MapPin className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
                       <div>
                         <div className="text-sm font-medium text-neutral-900 dark:text-white">
                           Location
@@ -339,12 +347,12 @@ export default function EventDetailPage({ params }) {
                 </CardContent>
               </Card>
               {canRegister && (
-                <Card className="border-cyan-600 dark:border-cyan-400 bg-cyan-50 dark:bg-cyan-950/20">
+                <Card className="border-red-600 dark:border-red-400 bg-red-50 dark:bg-red-950/20">
                   <CardHeader>
-                    <CardTitle className="text-cyan-900 dark:text-cyan-100">
+                    <CardTitle className="text-red-900 dark:text-red-100">
                       Ready to Join?
                     </CardTitle>
-                    <CardDescription className="text-cyan-700 dark:text-cyan-300">
+                    <CardDescription className="text-red-700 dark:text-red-300">
                       Register your team and start competing!
                     </CardDescription>
                   </CardHeader>

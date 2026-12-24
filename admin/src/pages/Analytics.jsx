@@ -71,11 +71,11 @@ const Analytics = () => {
     large = false,
   }) => (
     <div
-      className={`bg-card border border-border rounded-xl p-${large ? 6 : 5} transition-all hover:shadow-lg hover:border-border/80`}
+      className={`bg-card border border-border rounded-sm p-${large ? 6 : 5} transition-all hover:shadow-lg hover:border-border/80`}
     >
       <div className="flex items-start justify-between">
         <div
-          className={`w-${large ? 14 : 12} h-${large ? 14 : 12} rounded-xl bg-${color}-500/20 flex items-center justify-center`}
+          className={`w-${large ? 14 : 12} h-${large ? 14 : 12} rounded-sm bg-${color}-500/20 flex items-center justify-center`}
         >
           <Icon
             className={`h-${large ? 7 : 6} w-${large ? 7 : 6} text-${color}-400`}
@@ -138,12 +138,12 @@ const Analytics = () => {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <LoadingSkeleton key={i} className="h-32 rounded-xl" />
+            <LoadingSkeleton key={i} className="h-32 rounded-sm" />
           ))}
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <LoadingSkeleton className="h-64 rounded-xl" />
-          <LoadingSkeleton className="h-64 rounded-xl" />
+          <LoadingSkeleton className="h-64 rounded-sm" />
+          <LoadingSkeleton className="h-64 rounded-sm" />
         </div>
       </div>
     );
@@ -165,7 +165,7 @@ const Analytics = () => {
           <select
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value)}
-            className="px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+            className="px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
           >
             <option value="all">All Time</option>
             <option value="week">This Week</option>
@@ -215,17 +215,17 @@ const Analytics = () => {
       {/* Competition Progress */}
       <div className="grid gap-6 md:grid-cols-2">
         {/* Round Progress */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           <h3 className="font-semibold text-foreground mb-6 flex items-center gap-2">
             <Trophy className="h-5 w-5 text-[rgb(var(--accent-rgb))]" />
             Competition Progress
           </h3>
           <div className="space-y-6">
-            <div className="p-4 bg-secondary/30 rounded-xl">
+            <div className="p-4 bg-secondary/30 rounded-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                    <FileText className="h-4 w-4 text-blue-400" />
+                  <div className="w-8 h-8 rounded-sm bg-orange-500/20 flex items-center justify-center">
+                    <FileText className="h-4 w-4 text-orange-400" />
                   </div>
                   <span className="font-medium text-foreground">
                     Round 1: Quizzes
@@ -237,16 +237,16 @@ const Analytics = () => {
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-blue-500 rounded-full transition-all duration-500"
+                  className="h-full bg-orange-500 rounded-full transition-all duration-500"
                   style={{ width: `${stats?.quiz_completion_rate || 0}%` }}
                 />
               </div>
             </div>
 
-            <div className="p-4 bg-secondary/30 rounded-xl">
+            <div className="p-4 bg-secondary/30 rounded-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-sm bg-green-500/20 flex items-center justify-center">
                     <GitBranch className="h-4 w-4 text-green-400" />
                   </div>
                   <span className="font-medium text-foreground">
@@ -265,11 +265,11 @@ const Analytics = () => {
               </div>
             </div>
 
-            <div className="p-4 bg-secondary/30 rounded-xl">
+            <div className="p-4 bg-secondary/30 rounded-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                    <FileCheck className="h-4 w-4 text-purple-400" />
+                  <div className="w-8 h-8 rounded-sm bg-rose-500/20 flex items-center justify-center">
+                    <FileCheck className="h-4 w-4 text-rose-400" />
                   </div>
                   <span className="font-medium text-foreground">
                     Round 3: Projects
@@ -281,7 +281,7 @@ const Analytics = () => {
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-purple-500 rounded-full transition-all duration-500"
+                  className="h-full bg-rose-500 rounded-full transition-all duration-500"
                   style={{ width: `${stats?.project_completion_rate || 0}%` }}
                 />
               </div>
@@ -290,7 +290,7 @@ const Analytics = () => {
         </div>
 
         {/* Quiz Analytics */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           <h3 className="font-semibold text-foreground mb-6 flex items-center gap-2">
             <BarChart2 className="h-5 w-5 text-[rgb(var(--accent-rgb))]" />
             Quiz Performance
@@ -298,7 +298,7 @@ const Analytics = () => {
           {quizStats ? (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-secondary/30 rounded-xl text-center">
+                <div className="p-4 bg-secondary/30 rounded-sm text-center">
                   <p className="text-3xl font-bold text-foreground">
                     {quizStats.average_score?.toFixed(1) || 0}%
                   </p>
@@ -306,7 +306,7 @@ const Analytics = () => {
                     Average Score
                   </p>
                 </div>
-                <div className="p-4 bg-secondary/30 rounded-xl text-center">
+                <div className="p-4 bg-secondary/30 rounded-sm text-center">
                   <p className="text-3xl font-bold text-foreground">
                     {quizStats.participation_rate?.toFixed(1) || 0}%
                   </p>
@@ -316,7 +316,7 @@ const Analytics = () => {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-secondary/30 rounded-xl text-center">
+                <div className="p-4 bg-secondary/30 rounded-sm text-center">
                   <p className="text-3xl font-bold text-green-400">
                     {quizStats.highest_score || 0}%
                   </p>
@@ -324,7 +324,7 @@ const Analytics = () => {
                     Highest Score
                   </p>
                 </div>
-                <div className="p-4 bg-secondary/30 rounded-xl text-center">
+                <div className="p-4 bg-secondary/30 rounded-sm text-center">
                   <p className="text-3xl font-bold text-red-400">
                     {quizStats.lowest_score || 0}%
                   </p>
@@ -354,7 +354,7 @@ const Analytics = () => {
       {/* Detailed Stats */}
       <div className="grid gap-6 md:grid-cols-3">
         {/* Issues Stats */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
             <GitBranch className="h-5 w-5 text-green-400" />
             Issues Overview
@@ -378,7 +378,7 @@ const Analytics = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Completed</span>
-              <span className="text-blue-400">
+              <span className="text-orange-400">
                 {stats?.completed_issues || 0}
               </span>
             </div>
@@ -394,9 +394,9 @@ const Analytics = () => {
         </div>
 
         {/* Submissions Stats */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-            <FileCheck className="h-5 w-5 text-purple-400" />
+            <FileCheck className="h-5 w-5 text-rose-400" />
             Submissions Overview
           </h3>
           <div className="space-y-4">
@@ -436,9 +436,9 @@ const Analytics = () => {
         </div>
 
         {/* Team Activity */}
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-border rounded-sm p-6">
           <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Users className="h-5 w-5 text-blue-400" />
+            <Users className="h-5 w-5 text-orange-400" />
             Team Activity
           </h3>
           <div className="space-y-4">
@@ -458,7 +458,7 @@ const Analytics = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Teams with PRs</span>
-              <span className="text-purple-400">
+              <span className="text-rose-400">
                 {stats?.teams_with_prs || 0}
               </span>
             </div>
@@ -481,7 +481,7 @@ const Analytics = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-card border border-border rounded-xl p-6">
+      <div className="bg-card border border-border rounded-sm p-6">
         <h3 className="font-semibold text-foreground mb-4">Quick Actions</h3>
         <div className="flex flex-wrap gap-3">
           <Button variant="outline" size="sm">

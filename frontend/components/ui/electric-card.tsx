@@ -12,12 +12,12 @@ interface ElectricCardProps {
 export const ElectricCard = ({
     children,
     className,
-    glowColor = "#00e5ff", // Default cyan/electric blue
+    glowColor = "#ef4444", // Default cyan/electric blue
 }: ElectricCardProps) => {
     return (
-        <div className={cn("relative group p-[4px] rounded-xl", className)}>
+        <div className={cn("relative group p-[4px] rounded-sm", className)}>
             {/* Electric Border SVG Layer */}
-            <div className="absolute inset-0 z-0 rounded-xl overflow-visible pointer-events-none">
+            <div className="absolute inset-0 z-0 rounded-sm overflow-visible pointer-events-none">
                 <svg
                     className="absolute inset-[-20px] w-[calc(100%+40px)] h-[calc(100%+40px)] pointer-events-none overflow-visible"
                     xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export const ElectricCard = ({
             </div>
 
             {/* Inner Content */}
-            <div className="relative z-10 bg-black rounded-lg h-full w-full overflow-hidden border border-neutral-800">
+            <div className="relative z-10 bg-black rounded-sm h-full w-full overflow-hidden border border-neutral-800">
                 {children}
             </div>
         </div>

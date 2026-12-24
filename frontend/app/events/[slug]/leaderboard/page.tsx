@@ -127,7 +127,7 @@ export default function LeaderboardPage({ params }) {
           <div className="absolute inset-0 bg-black" />
           <Spotlight
             className="-top-40 left-0 md:left-60 md:-top-20"
-            fill="rgba(168, 85, 247, 0.05)"
+            fill="rgba(249, 115, 22, 0.05)"
           />
         </div>
 
@@ -137,8 +137,8 @@ export default function LeaderboardPage({ params }) {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/80 border border-neutral-800 mb-6">
-              <Trophy className="w-4 h-4 text-purple-400" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-neutral-900/80 border border-neutral-800 mb-6">
+              <Trophy className="w-4 h-4 text-orange-400" />
               <span className="text-sm text-neutral-300">
                 Round {selectedRound} Leaderboard
               </span>
@@ -207,7 +207,7 @@ export default function LeaderboardPage({ params }) {
           {/* Leaderboard Table */}
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-purple-400" />
+              <Loader2 className="w-8 h-8 animate-spin text-orange-400" />
             </div>
           ) : error ? (
             <motion.div
@@ -314,7 +314,7 @@ export default function LeaderboardPage({ params }) {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="mt-6 px-6 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-medium transition-colors"
+                  className="mt-6 px-6 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-sm font-medium transition-colors"
                 >
                   {selectedRound < 3 ? "Go to Quizzes" : "Browse Issues"}
                 </motion.button>

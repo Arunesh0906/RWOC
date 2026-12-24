@@ -145,8 +145,8 @@ const QuizResults = () => {
       </div>
 
       <div className="flex flex-col md:flex-row justify-end items-end gap-2 mb-4">
-        <div className="text-sm text-muted-foreground max-w-md text-right flex items-start gap-2 bg-secondary/50 p-3 rounded-lg border border-border">
-          <Info className="h-4 w-4 mt-0.5 flex-shrink-0 text-blue-500" />
+        <div className="text-sm text-muted-foreground max-w-md text-right flex items-start gap-2 bg-secondary/50 p-3 rounded-sm border border-border">
+          <Info className="h-4 w-4 mt-0.5 flex-shrink-0 text-orange-500" />
           <p>
             Promoting teams will select the top N participants based on their
             current rank and score, marking them as qualified for Round 2. Be
@@ -156,7 +156,7 @@ const QuizResults = () => {
         <Button
           onClick={handlePromote}
           disabled={promoting || results.length === 0}
-          className="bg-purple-600 hover:bg-purple-700 text-white h-auto py-3"
+          className="bg-rose-600 hover:bg-rose-700 text-white h-auto py-3"
         >
           <Zap className="h-4 w-4 mr-2" />
           {promoting ? "Promoting..." : "Promote Top Teams to Round 2"}
@@ -200,7 +200,7 @@ const QuizResults = () => {
                   {result.teamId?.collegeName || "-"}
                 </td>
                 <td>
-                  <span className="px-3 py-1 rounded-full bg-green-500/10 text-green-500 font-semibold text-sm">
+                  <span className="px-3 py-1 rounded-sm bg-green-500/10 text-green-500 font-semibold text-sm">
                     {result.totalScore ?? result.score}
                   </span>
                 </td>
@@ -211,14 +211,14 @@ const QuizResults = () => {
                   <div className="flex items-center justify-end gap-2">
                     <button
                       onClick={() => handleEdit(result)}
-                      className="p-2 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                      className="p-2 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
                       title="Edit Score"
                     >
                       <Edit2 className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => handleDelete(result.teamId?._id)}
-                      className="p-2 hover:bg-red-500/10 rounded-lg text-muted-foreground hover:text-red-500 transition-colors"
+                      className="p-2 hover:bg-red-500/10 rounded-sm text-muted-foreground hover:text-red-500 transition-colors"
                       title="Delete Result"
                     >
                       <Trash2 className="h-4 w-4" />

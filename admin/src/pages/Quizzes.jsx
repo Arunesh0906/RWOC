@@ -220,17 +220,16 @@ const Quizzes = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => navigate(`/quizzes/${quiz._id}/results`)}
-                    className="hover:bg-secondary rounded-xl text-xs sm:text-sm"
+                    className="hover:bg-secondary rounded-sm text-xs sm:text-sm"
                   >
-                    <BarChart className="h-3.5 w-3.5 sm:h-4 sm:w-4 sm:mr-2" /> 
+                    <BarChart className="h-3.5 w-3.5 sm:h-4 sm:w-4 sm:mr-2" />
                     <span className="hidden sm:inline">Results</span>
-                    <span className="sm:hidden">📊</span>
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDeleteQuiz(quiz._id)}
-                    className="hover:bg-destructive/10 text-destructive rounded-xl"
+                    className="hover:bg-destructive/10 text-destructive rounded-sm"
                   >
                     <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Button>

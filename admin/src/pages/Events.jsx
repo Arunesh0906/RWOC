@@ -360,7 +360,7 @@ const Events = () => {
         </div>
         <div className="grid gap-3 sm:gap-4 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <LoadingSkeleton key={i} className="h-48 rounded-xl" />
+            <LoadingSkeleton key={i} className="h-48 rounded-sm" />
           ))}
         </div>
       </div>
@@ -393,13 +393,13 @@ const Events = () => {
             placeholder="Search events..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 sm:py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] transition-all text-sm"
+            className="w-full pl-10 pr-4 py-2 sm:py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] transition-all text-sm"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 sm:px-4 py-2 sm:py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] transition-all text-sm"
+          className="px-3 sm:px-4 py-2 sm:py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] transition-all text-sm"
         >
           <option value="all">All Status</option>
           <option value="draft">Draft</option>
@@ -424,7 +424,7 @@ const Events = () => {
             <div
               key={event._id}
               onClick={() => navigate(`/events/${event.slug}`)}
-              className={`bg-card border rounded-xl p-3 sm:p-4 lg:p-5 transition-all hover:shadow-lg cursor-pointer ${selectedEvent?._id === event._id
+              className={`bg-card border rounded-sm p-3 sm:p-4 lg:p-5 transition-all hover:shadow-lg cursor-pointer ${selectedEvent?._id === event._id
                 ? "border-[rgb(var(--accent-rgb))] ring-2 ring-[rgba(var(--accent-rgb),0.2)]"
                 : "border-border hover:border-border/80"
                 }`}
@@ -432,7 +432,7 @@ const Events = () => {
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
                     <Calendar className="h-5 w-5 text-[rgb(var(--accent-rgb))]" />
                   </div>
                   <div>
@@ -452,14 +452,14 @@ const Events = () => {
                         openDropdown === event._id ? null : event._id,
                       );
                     }}
-                    className="p-1.5 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-1.5 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <MoreVertical className="h-4 w-4" />
                   </button>
 
                   {/* Dropdown Menu */}
                   {openDropdown === event._id && (
-                    <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+                    <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-sm shadow-xl z-50 overflow-hidden">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -488,7 +488,7 @@ const Events = () => {
                             e.stopPropagation();
                             handleStatusChange(event, "completed");
                           }}
-                          className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-blue-400 hover:bg-blue-500/10 transition-colors"
+                          className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-orange-400 hover:bg-orange-500/10 transition-colors"
                         >
                           <CheckCircle className="h-4 w-4" />
                           Complete
@@ -510,7 +510,7 @@ const Events = () => {
                           e.stopPropagation();
                           handleOpenCopy(event);
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
                       >
                         <Copy className="h-4 w-4" />
                         Copy Event
@@ -579,7 +579,7 @@ const Events = () => {
                     e.stopPropagation();
                     handleSelectEvent(event);
                   }}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${selectedEvent?._id === event._id
+                  className={`flex-1 py-2.5 rounded-sm text-sm font-medium transition-all ${selectedEvent?._id === event._id
                     ? "bg-[rgba(var(--accent-rgb),0.15)] text-[rgb(var(--accent-rgb))] cursor-default"
                     : "bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground"
                     }`}
@@ -594,7 +594,7 @@ const Events = () => {
                     e.stopPropagation();
                     navigate(`/events/${event.slug}`);
                   }}
-                  className="shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-secondary/50 hover:bg-secondary text-foreground transition-all"
+                  className="shrink-0 px-4 py-2.5 rounded-sm text-sm font-medium bg-secondary/50 hover:bg-secondary text-foreground transition-all"
                 >
                   <Eye className="h-4 w-4" />
                 </button>
@@ -622,7 +622,7 @@ const Events = () => {
               onChange={handleInputChange}
               placeholder="Winter of Code 2024"
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -637,7 +637,7 @@ const Events = () => {
               onChange={handleInputChange}
               placeholder="woc-2024"
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
             <p className="text-xs text-muted-foreground">
               URL-friendly identifier
@@ -654,7 +654,7 @@ const Events = () => {
               value={formData.idPrefix}
               onChange={handleInputChange}
               placeholder="RWOC"
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
             <p className="text-xs text-muted-foreground">
               Prefix for user credentials (e.g., RWOC will result in RWOC0001)
@@ -672,7 +672,7 @@ const Events = () => {
               onChange={handleInputChange}
               min="1"
               max="10"
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -686,7 +686,7 @@ const Events = () => {
               onChange={handleInputChange}
               placeholder="Event description..."
               rows={3}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
             />
           </div>
 
@@ -700,7 +700,7 @@ const Events = () => {
                 name="registration_start"
                 value={formData.registration_start}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
             <div className="space-y-2">
@@ -712,7 +712,7 @@ const Events = () => {
                 name="registration_end"
                 value={formData.registration_end}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
           </div>
@@ -727,7 +727,7 @@ const Events = () => {
                 name="start_date"
                 value={formData.start_date}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
             <div className="space-y-2">
@@ -739,7 +739,7 @@ const Events = () => {
                 name="end_date"
                 value={formData.end_date}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
           </div>
@@ -783,7 +783,7 @@ const Events = () => {
               value={formData.title}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -797,7 +797,7 @@ const Events = () => {
               value={formData.slug}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
           </div>
 
@@ -811,7 +811,7 @@ const Events = () => {
                 name="idPrefix"
                 value={formData.idPrefix}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
             <div className="space-y-2">
@@ -825,7 +825,7 @@ const Events = () => {
                 onChange={handleInputChange}
                 min="1"
                 max="10"
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
           </div>
@@ -839,7 +839,7 @@ const Events = () => {
               value={formData.description}
               onChange={handleInputChange}
               rows={3}
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)] resize-none"
             />
           </div>
 
@@ -853,7 +853,7 @@ const Events = () => {
                 name="registration_start"
                 value={formData.registration_start}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
             <div className="space-y-2">
@@ -865,7 +865,7 @@ const Events = () => {
                 name="registration_end"
                 value={formData.registration_end}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
           </div>
@@ -880,7 +880,7 @@ const Events = () => {
                 name="start_date"
                 value={formData.start_date}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
             <div className="space-y-2">
@@ -892,7 +892,7 @@ const Events = () => {
                 name="end_date"
                 value={formData.end_date}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+                className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
               />
             </div>
           </div>
@@ -926,8 +926,8 @@ const Events = () => {
         title="Copy Event"
       >
         <div className="space-y-4 py-2">
-          <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 rounded-lg">
-            <p className="text-sm text-cyan-400">
+          <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-sm">
+            <p className="text-sm text-red-400">
               Copying: <strong>{selectedEventForAction?.title}</strong>
             </p>
           </div>
@@ -941,7 +941,7 @@ const Events = () => {
               value={copySlug}
               onChange={(e) => setCopySlug(e.target.value)}
               placeholder="new-event-slug"
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
             <p className="text-xs text-muted-foreground">
               Unique identifier for the new event
@@ -957,14 +957,14 @@ const Events = () => {
               value={copyPrefix}
               onChange={(e) => setCopyPrefix(e.target.value.toUpperCase())}
               placeholder="RWOC"
-              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
+              className="w-full px-4 py-2.5 bg-secondary/50 border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.5)]"
             />
             <p className="text-xs text-muted-foreground">
               Prefix for the new event (e.g., CSWOC)
             </p>
           </div>
 
-          <div className="flex items-center gap-3 p-3 bg-secondary/50 rounded-lg">
+          <div className="flex items-center gap-3 p-3 bg-secondary/50 rounded-sm">
             <input
               type="checkbox"
               id="copyWithTeams"

@@ -27,14 +27,14 @@ const IssueHeader = () => {
     };
 
     return (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-card/30 p-4 rounded-xl border border-border">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-card/30 p-4 rounded-sm border border-border">
             <div>
                 <div className="flex items-center gap-3">
                     <h1 className="text-xl font-bold text-foreground">Issues</h1>
                     {/* Inline Stats */}
-                    <div className="hidden lg:flex items-center gap-3 bg-secondary/50 px-3 py-1 rounded-full text-[10px] font-medium border border-border">
+                    <div className="hidden lg:flex items-center gap-3 bg-secondary/50 px-3 py-1 rounded-sm text-[10px] font-medium border border-border">
                         <span className="flex items-center gap-1.5 border-r border-border pr-3">
-                            <GitBranch className="h-3 w-3 text-blue-400" />
+                            <GitBranch className="h-3 w-3 text-orange-400" />
                             <span className="text-foreground">{issuesList.length}</span> Total
                         </span>
                         <span className="flex items-center gap-1.5 border-r border-border pr-3">

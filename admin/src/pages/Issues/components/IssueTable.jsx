@@ -70,7 +70,7 @@ const IssueTable = () => {
             sortable: true,
             render: (_, issue) => (
                 <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
                         <GitBranch className="h-3.5 w-3.5 text-[rgb(var(--accent-rgb))]" />
                     </div>
                     <div className="min-w-0">

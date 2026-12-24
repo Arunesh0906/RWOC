@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Join the ultimate coding challenges, hackathons, and technical workshops at Reso, MMMUT.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#000000',
+    background_color: '#0a0505',
+    theme_color: '#dc2626',
     icons: [
       {
         src: '/favicon.ico',

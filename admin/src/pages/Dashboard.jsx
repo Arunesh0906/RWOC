@@ -35,7 +35,7 @@ const Dashboard = () => {
           <p className="text-muted-foreground mt-2 sm:mt-3 text-sm sm:text-base lg:text-lg">
             Manage your quizzes and participants
           </p>
-          <div className="flex items-center justify-center gap-2 sm:gap-3 mt-4 sm:mt-6 px-3 sm:px-5 py-2 sm:py-3 bg-secondary/30 rounded-xl sm:rounded-2xl border border-border inline-flex">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 mt-4 sm:mt-6 px-3 sm:px-5 py-2 sm:py-3 bg-secondary/30 rounded-sm sm:rounded-md border border-border inline-flex">
             <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" />
             <span className="text-xs sm:text-sm text-muted-foreground">
               {new Date().toLocaleDateString("en-US", {
@@ -54,7 +54,7 @@ const Dashboard = () => {
         <BackgroundGradient containerClassName="h-full">
           <Link
             to="/live-quiz"
-            className="bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
+            className="bg-card rounded-md sm:rounded-md p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
           >
             <div className="flex flex-col h-full">
               <div className="flex items-start justify-between mb-6">
@@ -91,7 +91,7 @@ const Dashboard = () => {
         <BackgroundGradient containerClassName="h-full">
           <Link
             to="/quizzes"
-            className="bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
+            className="bg-card rounded-md sm:rounded-md p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
           >
             <div className="flex flex-col h-full">
               <div className="flex items-start justify-between mb-6">
@@ -126,7 +126,7 @@ const Dashboard = () => {
         <BackgroundGradient containerClassName="h-full">
           <Link
             to="/teams"
-            className="bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
+            className="bg-card rounded-md sm:rounded-md p-4 sm:p-6 lg:p-8 h-full cursor-pointer group border border-border hover:border-transparent transition-colors block"
           >
             <div className="flex flex-col h-full">
               <div className="flex items-start justify-between mb-6">

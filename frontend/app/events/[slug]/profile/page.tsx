@@ -124,7 +124,7 @@ export default function TeamProfilePage({ params }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-red-400" />
       </div>
     );
   }
@@ -133,14 +133,14 @@ export default function TeamProfilePage({ params }) {
     <div className="min-h-screen py-8 px-4">
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-neutral-950 to-black" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 container max-w-4xl mx-auto space-y-6">
-        <Card className="border-cyan-500/20 bg-neutral-900/50 backdrop-blur-sm">
+        <Card className="border-red-500/20 bg-neutral-900/50 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-white">
-              <Users className="w-5 h-5 text-cyan-400" />
+              <Users className="w-5 h-5 text-red-400" />
               Team Profile
             </CardTitle>
           </CardHeader>
@@ -233,7 +233,7 @@ export default function TeamProfilePage({ params }) {
                 {form.members.map((member, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-white/10 p-4 space-y-4"
+                    className="rounded-sm border border-white/10 p-4 space-y-4"
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-xs text-neutral-500">Member {idx + 1}</p>
@@ -294,12 +294,12 @@ export default function TeamProfilePage({ params }) {
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
+                <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
                   {error}
                 </div>
               )}
               {success && (
-                <div className="p-3 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm text-center">
+                <div className="p-3 rounded-sm bg-green-500/10 border border-green-500/20 text-green-400 text-sm text-center">
                   {success}
                 </div>
               )}

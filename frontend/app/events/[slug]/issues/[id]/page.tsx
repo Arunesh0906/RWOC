@@ -258,12 +258,12 @@ export default function IssueDetailPage({ params }) {
                   {statConfig.label}
                 </span>
                 {isWaiting && (
-                  <span className="px-3 py-1 rounded-full text-sm font-medium bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+                  <span className="px-3 py-1 rounded-sm text-sm font-medium bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
                     In Waiting List
                   </span>
                 )}
                 {isAssigned && (
-                  <span className="px-3 py-1 rounded-full text-sm font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+                  <span className="px-3 py-1 rounded-sm text-sm font-medium bg-green-500/20 text-green-400 border border-green-500/30">
                     Assigned to You
                   </span>
                 )}
@@ -277,7 +277,7 @@ export default function IssueDetailPage({ params }) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center gap-3"
+            className="mb-6 p-4 rounded-sm bg-green-500/10 border border-green-500/20 flex items-center gap-3"
           >
             <CheckCircle className="w-5 h-5 text-green-400" />
             <p className="text-green-400">{success}</p>
@@ -288,7 +288,7 @@ export default function IssueDetailPage({ params }) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center gap-3"
+            className="mb-6 p-4 rounded-sm bg-red-500/10 border border-red-500/20 flex items-center gap-3"
           >
             <AlertCircle className="w-5 h-5 text-red-400" />
             <p className="text-red-400">{error}</p>
@@ -321,7 +321,7 @@ export default function IssueDetailPage({ params }) {
                     href={issue.repositoryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300"
+                    className="flex items-center gap-2 text-red-400 hover:text-red-300"
                   >
                     <Github className="w-5 h-5" />
                     View on GitHub
@@ -426,7 +426,7 @@ export default function IssueDetailPage({ params }) {
                     {issue.assignedTeams.map((t, idx) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-lg bg-neutral-800 text-sm text-neutral-300"
+                        className="p-2 rounded-sm bg-neutral-800 text-sm text-neutral-300"
                       >
                         {t.teamName || t.name || 'Unknown Team'}
                       </div>

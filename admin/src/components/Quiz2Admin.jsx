@@ -3,6 +3,8 @@ import {
   CheckCircle,
   Clock,
   Eye,
+  FileText,
+  Hash,
   Loader2,
   Pause,
   Play,
@@ -608,7 +610,7 @@ const Quiz2Admin = () => {
               <Card key={qIndex} className="premium-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 border-b border-border">
                   <CardTitle className="text-base font-medium flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-secondary/50 flex items-center justify-center text-sm font-bold text-foreground">
+                    <span className="w-8 h-8 rounded-sm bg-secondary/50 flex items-center justify-center text-sm font-bold text-foreground">
                       {qIndex + 1}
                     </span>
                     Question {qIndex + 1}
@@ -723,7 +725,7 @@ const Quiz2Admin = () => {
                     {q.options.map((opt, oIndex) => (
                       <div
                         key={oIndex}
-                        className="space-y-3 p-4 rounded-xl bg-secondary/30 border border-border hover:border-muted-foreground/30 transition-colors"
+                        className="space-y-3 p-4 rounded-sm bg-secondary/30 border border-border hover:border-muted-foreground/30 transition-colors"
                       >
                         <div className="flex justify-between items-center">
                           <label className="text-xs font-medium text-muted-foreground">
@@ -890,7 +892,7 @@ const Quiz2Admin = () => {
                   <p className="text-xs sm:text-sm text-muted-foreground">Connected</p>
                   <p className="text-lg sm:text-xl font-bold">{connectedCount}</p>
                 </div>
-                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-blue-500" />
+                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500" />
               </div>
             </CardContent>
           </Card>
@@ -903,7 +905,7 @@ const Quiz2Admin = () => {
                     {currentQuestion + 1} / {totalQuestions}
                   </p>
                 </div>
-                <BarChart className="h-4 w-4 sm:h-5 sm:w-5 text-purple-500" />
+                <BarChart className="h-4 w-4 sm:h-5 sm:w-5 text-rose-500" />
               </div>
             </CardContent>
           </Card>
@@ -948,7 +950,6 @@ const Quiz2Admin = () => {
                   </Button>
                   <Button variant="outline" onClick={handleShowLeaderboard} className="w-full sm:w-auto">
                     <BarChart className="h-4 w-4 sm:mr-2" />
-                    <span className="sm:hidden">📊</span>
                     <span className="hidden sm:inline">Show Leaderboard</span>
                   </Button>
                   <Button variant="outline" onClick={handleForceSubmit} className="w-full sm:w-auto">
@@ -979,7 +980,6 @@ const Quiz2Admin = () => {
                 <>
                   <Button variant="outline" onClick={handleShowLeaderboard} className="w-full sm:w-auto">
                     <BarChart className="h-4 w-4 sm:mr-2" />
-                    <span className="sm:hidden">📊</span>
                     <span className="hidden sm:inline">Broadcast Leaderboard</span>
                   </Button>
                   <Button variant="outline" onClick={handleRefreshLeaderboard} className="w-full sm:w-auto">
@@ -1010,14 +1010,14 @@ const Quiz2Admin = () => {
                 <img
                   src={currentQ.questionImage}
                   alt="Question"
-                  className="max-h-32 sm:max-h-48 rounded-lg mb-3 sm:mb-4 w-full object-contain"
+                  className="max-h-32 sm:max-h-48 rounded-sm mb-3 sm:mb-4 w-full object-contain"
                 />
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {currentQ.options.map((opt, i) => (
                   <div
                     key={i}
-                    className={`p-2 sm:p-3 border rounded-lg text-xs sm:text-sm ${i === currentQ.correctOptionIndex
+                    className={`p-2 sm:p-3 border rounded-sm text-xs sm:text-sm ${i === currentQ.correctOptionIndex
                       ? "bg-green-500/10 border-green-500"
                       : "bg-muted/30 border-border"
                       }`}
@@ -1054,7 +1054,7 @@ const Quiz2Admin = () => {
                 {participants.map((p, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between p-2 sm:p-3 border rounded-lg bg-card hover:bg-muted/30 transition-colors"
+                    className="flex items-center justify-between p-2 sm:p-3 border rounded-sm bg-card hover:bg-muted/30 transition-colors"
                   >
                     <div className="flex items-center gap-2 min-w-0 flex-1">
                       {p.isConnected ? (
@@ -1103,7 +1103,7 @@ const Quiz2Admin = () => {
                 {leaderboard.map((entry, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between p-2 sm:p-3 border rounded-lg bg-card hover:bg-muted/30 transition-colors"
+                    className="flex items-center justify-between p-2 sm:p-3 border rounded-sm bg-card hover:bg-muted/30 transition-colors"
                   >
                     <div className="flex items-center gap-2 min-w-0 flex-1">
                       <span
@@ -1190,7 +1190,7 @@ const Quiz2Admin = () => {
                 {teamAnswersModal.answers?.map((answer, i) => (
                   <div
                     key={i}
-                    className={`p-4 rounded-lg border ${answer.selectedOption === -1
+                    className={`p-4 rounded-sm border ${answer.selectedOption === -1
                       ? "bg-muted/30 border-border"
                       : answer.isCorrect
                         ? "bg-green-900/20 border-green-700"
@@ -1199,7 +1199,7 @@ const Quiz2Admin = () => {
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="bg-blue-600 text-foreground w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+                        <span className="bg-orange-600 text-foreground w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                           {i + 1}
                         </span>
                         <span className="font-medium">
@@ -1405,7 +1405,7 @@ const Quiz2Admin = () => {
                 {teamAnswersModal.answers?.map((answer, i) => (
                   <div
                     key={i}
-                    className={`p-4 rounded-lg border ${answer.selectedOption === -1
+                    className={`p-4 rounded-sm border ${answer.selectedOption === -1
                       ? "bg-muted/30 border-border"
                       : answer.isCorrect
                         ? "bg-green-900/20 border-green-700"
@@ -1414,7 +1414,7 @@ const Quiz2Admin = () => {
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="bg-blue-600 text-foreground w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
+                        <span className="bg-orange-600 text-foreground w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                           {i + 1}
                         </span>
                         <span className="font-medium">
@@ -1541,7 +1541,7 @@ const Quiz2Admin = () => {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-16">
-          <Loader2 className="h-10 w-10 animate-spin text-purple-500 mb-4" />
+          <Loader2 className="h-10 w-10 animate-spin text-rose-500 mb-4" />
           <p className="text-muted-foreground">Loading quizzes...</p>
         </div>
       ) : (
@@ -1550,7 +1550,7 @@ const Quiz2Admin = () => {
             <div
               key={quiz._id}
               onClick={() => handleControlQuiz(quiz)}
-              className={`bg-card border rounded-xl p-4 sm:p-5 transition-all hover:shadow-lg cursor-pointer group ${quiz.status === "live"
+              className={`bg-card border rounded-sm p-4 sm:p-5 transition-all hover:shadow-lg cursor-pointer group ${quiz.status === "live"
                 ? "border-[rgb(var(--accent-rgb))] ring-2 ring-[rgba(var(--accent-rgb),0.2)]"
                 : "border-border hover:border-border/80"
                 }`}
@@ -1558,7 +1558,7 @@ const Quiz2Admin = () => {
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center">
                     <Radio className="h-5 w-5 text-[rgb(var(--accent-rgb))]" />
                   </div>
                   <div>
@@ -1576,7 +1576,7 @@ const Quiz2Admin = () => {
                       e.stopPropagation();
                       // Menu functionality here if needed
                     }}
-                    className="p-1.5 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-1.5 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <MoreVertical className="h-4 w-4" />
                   </button>
@@ -1588,7 +1588,7 @@ const Quiz2Admin = () => {
                 {/* Status */}
                 <div className="flex items-center gap-2">
                   <div className={`w-2 h-2 rounded-full ${quiz.status === "live" ? "bg-green-500 animate-pulse" :
-                    quiz.status === "completed" ? "bg-blue-500" :
+                    quiz.status === "completed" ? "bg-orange-500" :
                       quiz.status === "paused" ? "bg-red-500" : "bg-gray-500"
                     }`} />
                   <div className="min-w-0 flex-1">
@@ -1599,8 +1599,8 @@ const Quiz2Admin = () => {
 
                 {/* Code */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-secondary/50 flex items-center justify-center flex-shrink-0">
-                    <span className="text-xs font-bold text-muted-foreground">🔢</span>
+                  <div className="w-8 h-8 rounded-sm bg-secondary/50 flex items-center justify-center flex-shrink-0">
+                    <Hash className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">Session Code</p>
@@ -1611,8 +1611,8 @@ const Quiz2Admin = () => {
                 {/* Description */}
                 {quiz.description && (
                   <div className="flex items-start gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-secondary/50 flex items-center justify-center flex-shrink-0">
-                      <span className="text-xs font-bold text-muted-foreground">📝</span>
+                    <div className="w-8 h-8 rounded-sm bg-secondary/50 flex items-center justify-center flex-shrink-0">
+                      <FileText className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-muted-foreground">Description</p>
@@ -1629,29 +1629,27 @@ const Quiz2Admin = () => {
                     e.stopPropagation();
                     handleControlQuiz(quiz);
                   }}
-                  className="flex-1 p-2 bg-[rgba(var(--accent-rgb),0.1)] hover:bg-[rgba(var(--accent-rgb),0.2)] rounded-lg text-[rgb(var(--accent-rgb))] transition-colors text-xs sm:text-sm font-medium"
+                  className="flex-1 p-2 bg-[rgba(var(--accent-rgb),0.1)] hover:bg-[rgba(var(--accent-rgb),0.2)] rounded-sm text-[rgb(var(--accent-rgb))] transition-colors text-xs sm:text-sm font-medium"
                 >
                   <Play className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Control</span>
-                  <span className="sm:hidden">▶️</span>
                 </button>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     handleViewResults(quiz._id);
                   }}
-                  className="flex-1 p-2 bg-secondary/50 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors text-xs sm:text-sm font-medium"
+                  className="flex-1 p-2 bg-secondary/50 hover:bg-secondary rounded-sm text-muted-foreground hover:text-foreground transition-colors text-xs sm:text-sm font-medium"
                 >
                   <BarChart className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Results</span>
-                  <span className="sm:hidden">📊</span>
                 </button>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     handleDeleteQuiz(quiz._id);
                   }}
-                  className="p-2 hover:bg-red-500/10 rounded-lg text-muted-foreground hover:text-red-500 transition-colors text-xs sm:text-sm font-medium"
+                  className="p-2 hover:bg-red-500/10 rounded-sm text-muted-foreground hover:text-red-500 transition-colors text-xs sm:text-sm font-medium"
                 >
                   <Trash2 className="h-3 w-3 sm:h-4 sm:w-4" />
                 </button>

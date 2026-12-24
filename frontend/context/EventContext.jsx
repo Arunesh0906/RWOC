@@ -63,7 +63,14 @@ export const EventProvider = ({ children }) => {
         setSelectedEvent(eventToSelect);
       }
     } catch (err) {
-      console.error('Failed to fetch events:', err);
+      const status = err?.response?.status;
+      if (!err?.response || status >= 500) {
+        console.warn(
+          `Events API unavailable${status ? ` (HTTP ${status})` : ''} — backend may be offline.`
+        );
+      } else {
+        console.error('Failed to fetch events:', err);
+      }
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);

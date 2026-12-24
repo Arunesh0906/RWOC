@@ -200,7 +200,7 @@ const Rounds = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Rounds Sidebar/List */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="bg-card border border-border rounded-xl overflow-hidden">
+          <div className="bg-card border border-border rounded-sm overflow-hidden">
             <div className="p-4 border-b border-border bg-secondary/30">
               <h3 className="font-semibold flex items-center gap-2 text-sm">
                 <Layers className="h-4 w-4" />
@@ -226,7 +226,7 @@ const Rounds = () => {
                     />
                   </div>
                   <div className="flex items-center gap-3 mt-1">
-                    <span className="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded font-medium flex items-center gap-1">
+                    <span className="text-[10px] bg-orange-500/10 text-orange-500 px-1.5 py-0.5 rounded font-medium flex items-center gap-1">
                       <Users className="h-2.5 w-2.5" />
                       {round.teamCounts?.qualified || 0} Q
                     </span>
@@ -241,7 +241,7 @@ const Rounds = () => {
           </div>
 
           {selectedRound && (
-            <div className="bg-card border border-border rounded-xl p-4 space-y-4">
+            <div className="bg-card border border-border rounded-sm p-4 space-y-4">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Round Config
               </h4>
@@ -269,7 +269,7 @@ const Rounds = () => {
                       Linked Quiz
                     </span>
                     <select
-                      className="w-full bg-secondary/50 border border-border rounded-lg p-2 text-sm"
+                      className="w-full bg-secondary/50 border border-border rounded-sm p-2 text-sm"
                       value={selectedRound.quizId || ""}
                       onChange={(e) =>
                         handleLinkQuiz(
@@ -307,13 +307,13 @@ const Rounds = () => {
 
         {/* Teams List Area */}
         <div className="lg:col-span-3 space-y-4">
-          <div className="bg-card border border-border rounded-xl overflow-hidden flex flex-col h-full min-h-[600px]">
+          <div className="bg-card border border-border rounded-sm overflow-hidden flex flex-col h-full min-h-[600px]">
             <div className="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-secondary/10">
               <div className="flex items-center gap-4">
                 <h3 className="font-semibold text-sm">
                   Teams in {selectedRound?.name || "Round"}
                 </h3>
-                <div className="flex bg-secondary/50 rounded-lg p-0.5 border border-border">
+                <div className="flex bg-secondary/50 rounded-sm p-0.5 border border-border">
                   {["all", "eligible", "qualified", "eliminated"].map(
                     (status) => (
                       <button
@@ -338,7 +338,7 @@ const Rounds = () => {
                   placeholder="Search teams..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-9 pr-4 py-2 bg-secondary/50 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent md:w-64"
+                  className="pl-9 pr-4 py-2 bg-secondary/50 border border-border rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-accent md:w-64"
                 />
               </div>
             </div>
@@ -396,7 +396,7 @@ const Rounds = () => {
                                 : team.status === "eliminated"
                                   ? "bg-red-500/10 text-red-500"
                                   : team.status === "eligible"
-                                    ? "bg-blue-500/10 text-blue-500"
+                                    ? "bg-orange-500/10 text-orange-500"
                                     : "bg-secondary text-muted-foreground"}`}
                             >
                               {team.status === "qualified" && (

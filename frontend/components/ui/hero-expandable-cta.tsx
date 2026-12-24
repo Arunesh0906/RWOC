@@ -54,12 +54,10 @@ export default function HeroExpandableCTA({
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative flex h-full w-full overflow-hidden bg-slate-950 sm:h-[90vh] sm:w-[90vw] sm:max-w-7xl sm:rounded-[24px] shadow-2xl border border-white/5"
+                        className="relative flex h-full w-full overflow-hidden bg-[#0a0a0a] sm:h-[90vh] sm:w-[90vw] sm:max-w-7xl sm:rounded-md border border-white/10"
                     >
-                        {/* Static Dark Background */}
-                        <div className="absolute inset-0 bg-slate-950">
-                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-blue-500/10" />
-                        </div>
+                        {/* Flat Dark Background */}
+                        <div className="absolute inset-0 bg-[#0a0a0a]" />
 
                         {/* Close Button */}
                         <button
@@ -75,46 +73,31 @@ export default function HeroExpandableCTA({
                             <div className="flex-1 flex flex-col justify-center p-8 sm:p-12 lg:p-16 gap-8 text-white">
                                 <div className="space-y-4">
                                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
-                                        Ready to <span className="text-cyan-400">Code?</span>
+                                        Ready to <span className="text-red-400">Code?</span>
                                     </h2>
                                     <p className="text-gray-300 text-lg max-w-md">
                                         Join 500+ developers competing in MMMUT's premier open-source program.
                                     </p>
                                 </div>
 
-                                <div className="space-y-6">
-                                    <div className="flex gap-4 items-start">
-                                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 backdrop-blur-sm flex items-center justify-center border border-cyan-400/20">
-                                            <Code2 className="w-6 h-6 text-cyan-400" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold text-lg text-white">Real Projects</h3>
-                                            <p className="text-gray-400 text-sm leading-relaxed mt-1">
-                                                Contribute to production-ready open source repositories.
-                                            </p>
-                                        </div>
+                                <div className="space-y-5">
+                                    <div>
+                                        <h3 className="font-semibold text-lg text-white">Real Projects</h3>
+                                        <p className="text-neutral-400 text-sm leading-relaxed mt-1">
+                                            Contribute to production-ready open source repositories.
+                                        </p>
                                     </div>
-                                    <div className="flex gap-4 items-start">
-                                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 backdrop-blur-sm flex items-center justify-center border border-cyan-400/20">
-                                            <Users className="w-6 h-6 text-cyan-400" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold text-lg text-white">Team Competition</h3>
-                                            <p className="text-gray-400 text-sm leading-relaxed mt-1">
-                                                Form teams and collaborate with peers from across the country.
-                                            </p>
-                                        </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg text-white">Team Competition</h3>
+                                        <p className="text-neutral-400 text-sm leading-relaxed mt-1">
+                                            Form teams and collaborate with peers from across the country.
+                                        </p>
                                     </div>
-                                    <div className="flex gap-4 items-start">
-                                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 backdrop-blur-sm flex items-center justify-center border border-cyan-400/20">
-                                            <Trophy className="w-6 h-6 text-cyan-400" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold text-lg text-white">Win Prizes</h3>
-                                            <p className="text-gray-400 text-sm leading-relaxed mt-1">
-                                                ₹50K+ prize pool, certificates, and exclusive opportunities.
-                                            </p>
-                                        </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg text-white">Win Prizes</h3>
+                                        <p className="text-neutral-400 text-sm leading-relaxed mt-1">
+                                            ₹50K+ prize pool, certificates, and exclusive opportunities.
+                                        </p>
                                     </div>
                                 </div>
 
@@ -124,7 +107,7 @@ export default function HeroExpandableCTA({
                                             "RWOC helped me land my first open source contribution and boosted my confidence as a developer!"
                                         </blockquote>
                                         <figcaption className="flex items-center gap-4">
-                                            <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-cyan-500 to-cyan-300 flex items-center justify-center text-lg font-bold text-black">
+                                            <div className="h-12 w-12 rounded-full bg-red-600 flex items-center justify-center text-lg font-bold text-white">
                                                 PS
                                             </div>
                                             <div>
@@ -138,27 +121,23 @@ export default function HeroExpandableCTA({
 
                             {/* Right Side: Action Panel */}
                             <div className="flex-1 flex items-center justify-center p-4 sm:p-12 lg:p-16 bg-black/30 backdrop-blur-sm">
-                                <div className="w-full max-w-md bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                                <div className="w-full max-w-md bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-md p-6 sm:p-8 shadow-2xl">
                                     <div className="flex flex-col items-center justify-center text-center space-y-6">
-                                        <div className="w-20 h-20 bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-full flex items-center justify-center shadow-lg shadow-cyan-500/40">
-                                            <Zap className="w-10 h-10 text-black" />
-                                        </div>
                                         <div>
                                             <h3 className="text-2xl font-bold text-white mb-2">Join RWOC 2026</h3>
-                                            <p className="text-gray-400">Register your team and start your journey!</p>
+                                            <p className="text-neutral-400">Register your team and start your journey.</p>
                                         </div>
 
                                         <div className="flex flex-col space-y-3 pt-4 w-full">
                                             <Link href={`/events/${eventSlug}/register`} className="block w-full">
-                                                <button className="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-400 hover:opacity-90 text-black font-bold transition-all text-lg">
-                                                    <Users className="w-5 h-5" />
+                                                <button className="w-full flex items-center justify-center gap-2 px-8 py-3.5 rounded-sm bg-red-600 hover:bg-red-500 text-white font-semibold transition-colors text-base">
                                                     Register Team
-                                                    <ArrowRight className="w-5 h-5" />
+                                                    <ArrowRight className="w-4 h-4" />
                                                 </button>
                                             </Link>
 
                                             <Link href={`/events/${eventSlug}/login`} className="block w-full">
-                                                <button className="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/5 border border-cyan-400/20 text-white font-semibold hover:bg-white/10 transition-all">
+                                                <button className="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-sm bg-white/5 border border-red-400/20 text-white font-semibold hover:bg-white/10 transition-all">
                                                     Already registered? Login
                                                 </button>
                                             </Link>
@@ -186,11 +165,10 @@ export default function HeroExpandableCTA({
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         onClick={handleExpand}
-                        className="relative flex items-center gap-2 h-14 px-8 py-3 text-lg font-bold text-black tracking-wide bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-[100px] hover:opacity-90 transition-opacity shadow-2xl shadow-cyan-500/40 overflow-hidden"
+                        className="relative flex items-center gap-2 h-12 px-7 py-3 text-base font-semibold text-white bg-red-600 hover:bg-red-500 rounded-sm transition-colors"
                     >
-                        <Zap className="w-5 h-5" />
                         {buttonText}
-                        <ArrowRight className="w-5 h-5" />
+                        <ArrowRight className="w-4 h-4" />
                     </motion.button>
                 </motion.div>
             )}

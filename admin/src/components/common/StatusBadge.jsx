@@ -6,15 +6,15 @@ const StatusBadge = ({ status, size = "sm" }) => {
   const statusConfig = {
     // Event statuses
     draft: { label: "Coming Soon", color: "bg-gray-500/20 text-gray-400" },
-    published: { label: "Coming Soon", color: "bg-blue-500/20 text-blue-400" },
+    published: { label: "Coming Soon", color: "bg-orange-500/20 text-orange-400" },
     registration: {
       label: "Registration Started",
       color: "bg-green-500/20 text-green-400",
     },
-    ongoing: { label: "Ongoing", color: "bg-cyan-500/20 text-cyan-400" },
+    ongoing: { label: "Ongoing", color: "bg-red-500/20 text-red-400" },
     completed: {
       label: "Event Completed",
-      color: "bg-indigo-500/20 text-indigo-400",
+      color: "bg-red-500/20 text-red-400",
     },
 
     // Quiz statuses
@@ -27,22 +27,22 @@ const StatusBadge = ({ status, size = "sm" }) => {
 
     // Issue statuses
     open: { label: "Open", color: "bg-green-500/20 text-green-400" },
-    assigned: { label: "Assigned", color: "bg-blue-500/20 text-blue-400" },
+    assigned: { label: "Assigned", color: "bg-orange-500/20 text-orange-400" },
     in_progress: {
       label: "In Progress",
       color: "bg-yellow-500/20 text-yellow-400",
     },
-    resolved: { label: "Resolved", color: "bg-purple-500/20 text-purple-400" },
+    resolved: { label: "Resolved", color: "bg-rose-500/20 text-rose-400" },
     closed: { label: "Closed", color: "bg-gray-500/20 text-gray-400" },
 
     // Submission statuses
     pending: { label: "Pending", color: "bg-yellow-500/20 text-yellow-400" },
-    reviewing: { label: "Reviewing", color: "bg-blue-500/20 text-blue-400" },
+    reviewing: { label: "Reviewing", color: "bg-orange-500/20 text-orange-400" },
     approved: { label: "Approved", color: "bg-green-500/20 text-green-400" },
     rejected: { label: "Rejected", color: "bg-red-500/20 text-red-400" },
 
     // Assignment statuses
-    working: { label: "Working", color: "bg-blue-500/20 text-blue-400" },
+    working: { label: "Working", color: "bg-orange-500/20 text-orange-400" },
     submitted: {
       label: "Submitted",
       color: "bg-yellow-500/20 text-yellow-400",
@@ -52,9 +52,9 @@ const StatusBadge = ({ status, size = "sm" }) => {
     // Roles
     super_admin: {
       label: "Super Admin",
-      color: "bg-purple-500/20 text-purple-400",
+      color: "bg-rose-500/20 text-rose-400",
     },
-    admin: { label: "Admin", color: "bg-blue-500/20 text-blue-400" },
+    admin: { label: "Admin", color: "bg-orange-500/20 text-orange-400" },
 
     // Difficulty
     low: { label: "Low", color: "bg-green-500/20 text-green-400" },
@@ -62,7 +62,7 @@ const StatusBadge = ({ status, size = "sm" }) => {
     high: { label: "High", color: "bg-red-500/20 text-red-400" },
 
     // Quiz modes
-    static: { label: "Static", color: "bg-blue-500/20 text-blue-400" },
+    static: { label: "Static", color: "bg-orange-500/20 text-orange-400" },
   };
 
   const config = statusConfig[status] ||

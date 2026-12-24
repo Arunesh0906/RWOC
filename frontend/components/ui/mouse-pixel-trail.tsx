@@ -15,8 +15,8 @@ interface MousePixelTrailProps {
 export function MousePixelTrail({
     pixelSize = 8,
     effectRadius = 150,
-    primaryColor = "#22d3ee",
-    secondaryColor = "#3b82f6",
+    primaryColor = "#f87171",
+    secondaryColor = "#f43f5e",
     glowIntensity = 0.6,
     fadeSpeed = 0.92,
     className = "",
@@ -32,7 +32,7 @@ export function MousePixelTrail({
             r: parseInt(result[1], 16),
             g: parseInt(result[2], 16),
             b: parseInt(result[3], 16),
-        } : { r: 34, g: 211, b: 238 };
+        } : { r: 248, g: 113, b: 113 };
     };
 
     const draw = useCallback(() => {

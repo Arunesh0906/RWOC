@@ -111,7 +111,7 @@ const CreateQuiz = () => {
         <Button
           variant="ghost"
           onClick={() => navigate("/quizzes")}
-          className="hover:bg-secondary rounded-xl"
+          className="hover:bg-secondary rounded-sm"
         >
           Cancel
         </Button>
@@ -160,7 +160,7 @@ const CreateQuiz = () => {
             <SpotlightCard key={qIndex} className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-sm font-bold text-[rgb(var(--accent-rgb))]">
+                  <span className="w-10 h-10 rounded-sm bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-sm font-bold text-[rgb(var(--accent-rgb))]">
                     {qIndex + 1}
                   </span>
                   <span className="font-semibold">Question {qIndex + 1}</span>
@@ -170,7 +170,7 @@ const CreateQuiz = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => removeQuestion(qIndex)}
-                  className="hover:bg-destructive/10 text-destructive rounded-xl"
+                  className="hover:bg-destructive/10 text-destructive rounded-sm"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -203,7 +203,7 @@ const CreateQuiz = () => {
                     onChange={(e) =>
                       handleQuestionImageUpload(qIndex, e.target.files[0])
                     }
-                    className="file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-secondary file:text-foreground"
+                    className="file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-secondary file:text-foreground"
                   />
                   {q.questionImage && (
                     <p className="text-xs text-green-500 flex items-center gap-1">
@@ -216,7 +216,7 @@ const CreateQuiz = () => {
                   {q.options.map((opt, oIndex) => (
                     <div
                       key={oIndex}
-                      className="space-y-3 p-4 rounded-xl bg-secondary/30 border border-border hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors"
+                      className="space-y-3 p-4 rounded-sm bg-secondary/30 border border-border hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors"
                     >
                       <div className="flex justify-between items-center">
                         <label className="text-xs font-medium text-muted-foreground">
@@ -272,7 +272,7 @@ const CreateQuiz = () => {
           type="button"
           variant="outline"
           onClick={addQuestion}
-          className="w-full h-14 border-dashed border-2 border-border hover:border-[rgba(var(--accent-rgb),0.4)] hover:bg-secondary/30 text-muted-foreground text-base rounded-xl"
+          className="w-full h-14 border-dashed border-2 border-border hover:border-[rgba(var(--accent-rgb),0.4)] hover:bg-secondary/30 text-muted-foreground text-base rounded-sm"
         >
           <Plus className="h-5 w-5 mr-2" /> Add New Question
         </Button>
