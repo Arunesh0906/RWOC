@@ -58,13 +58,6 @@ export default function HomeClient() {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem('teamToken');
-    const eventSlug = localStorage.getItem('currentEventSlug');
-    if (token && eventSlug) {
-      router.replace(`/events/${eventSlug}/dashboard`);
-      return;
-    }
-
     const fetchEvents = async () => {
       try {
         const response = await eventsApi.getAll();
@@ -160,7 +153,7 @@ export default function HomeClient() {
 
             {/* Main Heading */}
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white">
-              Mantra<span className="text-red-500">stra</span>
+              Mantr<span className="text-red-500">astra</span>
             </h1>
 
             {/* Subtitle */}

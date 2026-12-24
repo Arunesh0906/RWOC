@@ -233,113 +233,239 @@ export default function DashboardPage({ params }) {
 
         {/* Tournament Progression */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
+          transition={{ delay: 0.1 }}
         >
-          <Card className="border-red-500/20 bg-neutral-900/50 backdrop-blur-sm">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-lg text-white font-bold">
-                Tournament Progression
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-                {/* Connecting lines for desktop */}
-                <div className="hidden md:block absolute top-[22px] left-[50px] right-[50px] h-[2px] bg-neutral-800 -z-10" />
-
-                {(event?.rounds && event.rounds.length > 0
-                  ? event.rounds.map((r) => r.roundNumber)
-                  : [1, 2, 3]
-                ).map((roundNum) => {
-                  const statusDoc = dashboardData?.roundStatuses?.find(
-                    (s) => s.roundNumber === roundNum,
-                  );
-                  const isQualified = statusDoc?.status === "qualified";
-                  const isEliminated = statusDoc?.status === "eliminated";
-                  const isEligible =
-                    statusDoc?.status === "eligible" ||
-                    statusDoc?.status === "completed";
-                  const isActive = teamCurrentRound === roundNum;
-
-                  let statusColor = "text-neutral-500";
-                  let bgColor = "bg-neutral-900";
-                  let borderColor = "border-neutral-800";
-                  let statusText = "Locked";
-                  let icon = roundNum.toString();
-
-                  if (isQualified) {
-                    statusColor = "text-green-400";
-                    bgColor = "bg-green-500/10";
-                    borderColor = "border-green-500/30";
-                    statusText = "Qualified";
-                    icon = "✓";
-                  } else if (isEliminated) {
-                    statusColor = "text-red-400";
-                    bgColor = "bg-red-500/10";
-                    borderColor = "border-red-500/30";
-                    statusText = "Eliminated";
-                    icon = "✕";
-                  } else if (isActive || isEligible) {
-                    statusColor = isActive
-                      ? "text-red-400"
-                      : "text-red-400/70";
-                    bgColor = isActive ? "bg-red-500/20" : "bg-red-500/5";
-                    borderColor = isActive
-                      ? "border-red-500/50"
-                      : "border-red-500/20";
-                    statusText = isActive
-                      ? "Current"
-                      : statusDoc?.status === "completed"
-                        ? "Completed"
-                        : "Eligible";
-                  }
-
+          {(() => {
+            const roundsList =
+              event?.rounds && event.rounds.length > 0
+                ? event.rounds
+                : [
+                    { roundNumber: 1, name: "Round 1", type: "quiz" },
+                    { roundNumber: 2, name: "Round 2", type: "issues" },
+                    { roundNumber: 3, name: "Round 3", type: "submission" },
+                  ];
+            const totalRounds = roundsList.length;
+            const currentIdx = Math.max(
+              0,
+              Math.min(
+                totalRounds,
+                roundsList.filter((r) => {
+                  const s = dashboardData?.roundStatuses?.find(
+                    (d) => d.roundNumber === r.roundNumber,
+                  )?.status;
                   return (
-                    <div
-                      key={roundNum}
-                      className="flex flex-col items-center text-center space-y-3 relative"
-                    >
-                      <motion.div
-                        initial={false}
-                        animate={isActive ? { scale: [1, 1.1, 1] } : {}}
-                        transition={{ repeat: Infinity, duration: 2 }}
-                        className={`w-12 h-12 rounded-full flex items-center justify-center border-2 ${borderColor} ${bgColor} ${statusColor} font-bold text-lg z-10 transition-all duration-300 shadow-[0_0_15px_rgba(0,0,0,0.5)]`}
-                      >
-                        {icon}
-                      </motion.div>
-                      <div>
-                        <p
-                          className={`font-bold transition-colors ${statusColor}`}
-                        >
-                          Round {roundNum}
-                        </p>
-                        <p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest font-semibold">
-                          {statusText}
-                        </p>
-                        {statusDoc?.score !== undefined && (
-                          <div className="mt-2 inline-block px-2 py-0.5 rounded-sm bg-white/5 border border-white/10">
-                            <p className="text-[10px] font-medium text-neutral-400">
-                              Score:{" "}
-                              <span className="text-white">
-                                {statusDoc.score}
-                              </span>
-                            </p>
-                          </div>
-                        )}
-                        {statusDoc?.rank !== undefined &&
-                          statusDoc?.rank > 0 && (
-                            <p className="text-[10px] text-neutral-500 mt-0.5 font-medium">
-                              Rank: {statusDoc.rank}
-                            </p>
-                          )}
-                      </div>
-                    </div>
+                    s === "qualified" ||
+                    s === "completed" ||
+                    r.roundNumber === teamCurrentRound
                   );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+                }).length,
+              ),
+            );
+            const progressPct =
+              totalRounds > 0 ? Math.round((currentIdx / totalRounds) * 100) : 0;
+
+            const fmtDate = (d) =>
+              d
+                ? new Date(d).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })
+                : null;
+
+            return (
+              <Card className="border border-white/10 bg-[#111113] rounded-md overflow-hidden">
+                <CardHeader className="border-b border-white/10 pb-4 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-base md:text-lg text-white font-bold tracking-tight">
+                        Tournament Progression
+                      </CardTitle>
+                      <p className="text-xs text-neutral-400 mt-0.5">
+                        Track your team&apos;s stage, scores, and status across all rounds.
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-neutral-300 px-2.5 py-1 rounded-sm bg-[#0a0a0a] border border-white/10 shrink-0">
+                      Round <span className="text-red-500 font-semibold">{teamCurrentRound}</span> / {totalRounds}
+                    </span>
+                  </div>
+                  <div className="w-full h-1 bg-white/5 overflow-hidden">
+                    <div
+                      className="h-full bg-red-600 transition-all duration-300"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </CardHeader>
+
+                <CardContent className="p-5 md:p-6">
+                  <div className="relative">
+                    {roundsList.map((round, index) => {
+                      const roundNum = round.roundNumber;
+                      const isLast = index === roundsList.length - 1;
+                      const statusDoc = dashboardData?.roundStatuses?.find(
+                        (s) => s.roundNumber === roundNum,
+                      );
+                      const isQualified = statusDoc?.status === "qualified";
+                      const isEliminated = statusDoc?.status === "eliminated";
+                      const isCompleted = statusDoc?.status === "completed";
+                      const isEligible = statusDoc?.status === "eligible";
+                      const isActive = teamCurrentRound === roundNum && !isQualified && !isEliminated;
+
+                      let nodeClass =
+                        "bg-[#0a0a0a] border-white/15 text-neutral-500";
+                      let badgeClass =
+                        "bg-white/5 border-white/10 text-neutral-400";
+                      let rowClass =
+                        "bg-[#0d0d0f] border-white/5";
+                      let titleClass = "text-neutral-400";
+                      let lineClass = "bg-white/10";
+                      let statusText = "Locked";
+                      let nodeLabel = String(roundNum).padStart(2, "0");
+
+                      if (isQualified) {
+                        nodeClass =
+                          "bg-green-500/15 border-green-500/50 text-green-400";
+                        badgeClass =
+                          "bg-green-500/10 border-green-500/30 text-green-400";
+                        rowClass = "bg-[#0d0d0f] border-green-500/25";
+                        titleClass = "text-white";
+                        lineClass = "bg-green-500/40";
+                        statusText = "Qualified";
+                        nodeLabel = "✓";
+                      } else if (isEliminated) {
+                        nodeClass =
+                          "bg-red-950/60 border-red-500/40 text-red-400";
+                        badgeClass =
+                          "bg-red-950/60 border-red-500/30 text-red-400";
+                        rowClass = "bg-[#0d0d0f] border-red-500/20";
+                        titleClass = "text-neutral-300";
+                        statusText = "Eliminated";
+                        nodeLabel = "✕";
+                      } else if (isActive) {
+                        nodeClass =
+                          "bg-red-600 border-red-500 text-white";
+                        badgeClass =
+                          "bg-red-500/15 border-red-500/40 text-red-400";
+                        rowClass = "bg-[#161011] border-red-500/40";
+                        titleClass = "text-white";
+                        lineClass = "bg-red-500/30";
+                        statusText = "Current";
+                      } else if (isCompleted) {
+                        nodeClass =
+                          "bg-red-500/15 border-red-500/40 text-red-400";
+                        badgeClass =
+                          "bg-red-500/10 border-red-500/25 text-red-400";
+                        rowClass = "bg-[#0d0d0f] border-white/10";
+                        titleClass = "text-white";
+                        lineClass = "bg-red-500/30";
+                        statusText = "Completed";
+                        nodeLabel = "✓";
+                      } else if (isEligible) {
+                        nodeClass =
+                          "bg-red-500/10 border-red-500/30 text-red-400";
+                        badgeClass =
+                          "bg-red-500/10 border-red-500/25 text-red-300";
+                        rowClass = "bg-[#0d0d0f] border-white/10";
+                        titleClass = "text-neutral-200";
+                        statusText = "Eligible";
+                      }
+
+                      const startLabel = fmtDate(round.startDate);
+                      const endLabel = fmtDate(round.endDate);
+                      const dateRange =
+                        startLabel && endLabel
+                          ? `${startLabel} – ${endLabel}`
+                          : startLabel || endLabel;
+                      const roundHeading =
+                        round.name && round.name.trim() !== ""
+                          ? round.name
+                          : `Round ${roundNum}`;
+
+                      return (
+                        <div
+                          key={roundNum}
+                          className={`relative flex items-stretch gap-4 ${isLast ? "" : "pb-4"}`}
+                        >
+                          {/* Vertical rail + node */}
+                          <div className="relative flex flex-col items-center shrink-0 w-9">
+                            <div
+                              className={`relative z-10 w-9 h-9 rounded-sm border flex items-center justify-center font-mono text-xs font-bold ${nodeClass}`}
+                            >
+                              {nodeLabel}
+                            </div>
+                            {!isLast && (
+                              <div className={`w-px flex-1 mt-2 ${lineClass}`} />
+                            )}
+                          </div>
+
+                          {/* Step card */}
+                          <div
+                            className={`flex-1 min-w-0 rounded-sm border px-4 py-3.5 transition-colors ${rowClass}`}
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                                    Stage {String(roundNum).padStart(2, "0")}
+                                  </span>
+                                  {round.type && (
+                                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-white/5 border border-white/10 text-neutral-400">
+                                      {round.type}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className={`text-sm md:text-base font-semibold mt-0.5 ${titleClass}`}>
+                                  {roundHeading}
+                                </p>
+                              </div>
+
+                              <span
+                                className={`self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border text-[10px] font-semibold uppercase tracking-widest shrink-0 ${badgeClass}`}
+                              >
+                                {isActive && (
+                                  <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                                )}
+                                {statusText}
+                              </span>
+                            </div>
+
+                            {(dateRange ||
+                              statusDoc?.score !== undefined ||
+                              (statusDoc?.rank !== undefined && statusDoc.rank > 0)) && (
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 pt-2.5 border-t border-white/5 text-xs font-mono">
+                                {dateRange && (
+                                  <span className="text-neutral-500">
+                                    {dateRange}
+                                  </span>
+                                )}
+                                {statusDoc?.score !== undefined && (
+                                  <span className="text-neutral-400">
+                                    Score:{" "}
+                                    <span className="text-white font-semibold">
+                                      {statusDoc.score}
+                                    </span>
+                                  </span>
+                                )}
+                                {statusDoc?.rank !== undefined && statusDoc.rank > 0 && (
+                                  <span className="text-neutral-400">
+                                    Rank:{" "}
+                                    <span className="text-white font-semibold">
+                                      #{statusDoc.rank}
+                                    </span>
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })()}
         </motion.div>
 
         {/* Quick Actions */}

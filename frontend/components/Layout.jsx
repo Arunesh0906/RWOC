@@ -63,13 +63,12 @@ const Layout = ({ children }) => {
     const currentEventSlug = localStorage.getItem('currentEventSlug');
     const targetSlug = eventSlug || currentEventSlug;
 
-    const isHome = pathname === '/';
     const isEventsList = pathname === '/events';
     const isEventLanding =
       /^\/events\/[^\/]+$/.test(pathname) &&
       !pathname.endsWith('/dashboard');
 
-    if ((isHome || isEventsList || isEventLanding) && targetSlug) {
+    if ((isEventsList || isEventLanding) && targetSlug) {
       router.replace(`/events/${targetSlug}/dashboard`);
     }
   }, [team, pathname, eventSlug, router]);
